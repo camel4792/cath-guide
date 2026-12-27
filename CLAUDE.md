@@ -19,7 +19,7 @@ Every dose, size and cutoff needs a source, linked at the bottom of its page. Re
 
 Step-by-step animations share `player`. Bifurcation techniques are in `BF` (parts in `P`, drawn about 10 units to a mm). Closure device animations are in `DV`: each device has parts and steps, and a step lists where each visible part sits. Check a change to a step against the device's instructions for use.
 
-Every weight box has a kg/lb switch, shared across the app and back to kg on each opening. Add a new weight box to `WB`, build it with `WUB` and read it with `kgv`, which always gives kg. Saved studies hold kg. Height (`ht`, the only cm box) has a cm/in switch that works the same way; read inputs with `base` and set them with `put`, so saved studies always hold cm and kg.
+Every weight box has a kg/lb switch, shared across the app and back to kg on each opening. Add a new weight box to `WB`, build it with `WUB` and read it with `kgv`, which always gives kg. Saved studies hold kg. Height boxes (`HTB`, built with `HUB`, read with `cmv`) have a cm/in switch that works the same way; in the main calculator, read inputs with `base` and set them with `put`, so saved studies always hold cm and kg.
 
 Structural (`tavr`, `tsp`, `teer`, `laao`, `pfo`): valve tables are `S3`, `EV`, `NV` and Watchman sizes are `WM`; check them against the current instructions before changing them. The drawing at the top of the main screen is the coronary model turning through named views; it stops when hidden and with reduced motion.
 
@@ -32,3 +32,5 @@ Glossary terms are in `GL`: term, other names, meaning, kind (`GK`), page id or 
 The name on the main screen is Cath Guide, drawn as outlines (`#wm`, the Outfit typeface, light and bold) above a guidewire with a J-tip. The `h1` still holds the name for screen readers.
 
 Menu cards all look the same. The calculator is called RHC calculator and comes first, but in the same style as the rest; the quiz goes last.
+
+The Fick tab (`fick`, boxes `fk_*`) is only output and index, for quick use on rounds. Keep it that short. It must use the same constants and index cutoffs as the full calculator, and it saves nothing.

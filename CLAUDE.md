@@ -33,4 +33,4 @@ The name on the main screen is Cath Guide, drawn as outlines (`#wm`, the Outfit 
 
 Menu cards all look the same. The calculator is called RHC calculator and comes first, but in the same style as the rest; the quiz goes last.
 
-The Fick tab (`fick`, boxes `fk_*`) is only output and index, for quick use on rounds. Keep it that short. It must use the same constants and index cutoffs as the full calculator, and it saves nothing. Its height and weight boxes are open by default; Andrew asked for this.
+The Fick tab (`fick`, boxes `fk_*`) is only output and index, for quick use on rounds. Keep it that short. It must use the same constants and index cutoffs as the full calculator, and it saves nothing. The height and weight boxes are open by default there and in the full calculator; Andrew asked for this. The jump to the next box skips them, so typing goes from PA sat to RA.

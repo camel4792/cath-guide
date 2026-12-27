@@ -415,7 +415,7 @@ document.addEventListener('input',whint);
 const names={sbp:'systolic',dbp:'diastolic',rvs:'systolic',rvd:'diastolic',pasy:'systolic',pad:'diastolic'};
 const ph={},def={vo:125,k:1.36};
 const row=([l,ids,u])=>`<div class="f"><label for="${ids[0]}">${l}${ids[0]=="sbp"||ids[0]=="pasy"?`<small id="m_${ids[0]}"></small>`:ids[0]=="wt"||ids[0]=="ht"?`<small id="wh_${ids[0]}"></small>`:""}</label><span>${ids.map(i=>`<input id="${i}" inputmode="decimal" aria-label="${l} ${names[i]||''}" placeholder="${ph[i]||(names[i]||'').slice(0,3)}" value="${def[i]||''}">`).join('/')}${ids[0]=='wt'?WUB:ids[0]=='ht'?HUB:`<i>${u}</i>`}</span></div>`;WB.push('wt');
-$('fm').innerHTML=`<section><div class="f"><label for="init"><b>Patient initials</b></label><span><input id="init" maxlength="5" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="next" style="width:96px"></span></div></section><section class="sup"><h2>Support during the study</h2><div id="sup"></div><p class="n" id="hint" role="status"></p></section>`+G.map(([h,r,m])=>`<section><h2>${h}</h2>${r.map(row).join('')}${m?`<details><summary>${m[0]}</summary>${m[1].map(row).join('')}</details>`:''}</section>`).join('');
+$('fm').innerHTML=`<section><div class="f"><label for="init"><b>Patient initials</b></label><span><input id="init" maxlength="5" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="next" style="width:96px"></span></div></section><section class="sup"><h2>Support during the study</h2><div id="sup"></div><p class="n" id="hint" role="status"></p></section>`+G.map(([h,r,m])=>`<section><h2>${h}</h2>${r.map(row).join('')}${m?`<details${m[1][0][1][0]=='ht'?' open':''}><summary>${m[0]}</summary>${m[1].map(row).join('')}</details>`:''}</section>`).join('');
 const all=[...$('fm').querySelectorAll('input:not(#init)')];
 // support: name -> [prefix, unit, alternative unit]
 const SUP=[['ino','Inotropes',{Milrinone:['','mcg/kg/min'],Dobutamine:['','mcg/kg/min'],Dopamine:['','mcg/kg/min'],Epinephrine:['','mcg/kg/min','mcg/min'],Norepinephrine:['','mcg/kg/min','mcg/min'],Other:0}],
@@ -972,7 +972,7 @@ function go(){const r=last=calc();$('warn').innerHTML=r.w.map(x=>`<li>${x}</li>`
 $('fm').addEventListener('input',e=>{$('msg').textContent='';if(e.target.id=='ht'||e.target.id=='wt'){const h=val('ht'),w=val('wt');$('bsa').value=h>0&&w>0?Math.sqrt(h*w/3600).toFixed(2):''}else if(e.target.id=='bsa')$('ht').value=$('wt').value='';go()});
 $('fm').addEventListener('submit',e=>e.preventDefault());
 const vis=()=>[...$('fm').querySelectorAll('input')].filter(x=>!x.closest('details:not([open])'));
-const next=e=>{const l=vis();return l[l.indexOf(e)+1]};
+const hw=x=>x.id=='ht'||x.id=='wt',next=e=>{const l=vis().filter(x=>hw(e)||!hw(x));return l[l.indexOf(e)+1]};
 const step=e=>{const n=next(e);if(n){n.focus();n.select()}else{e.blur();$('rh').scrollIntoView({block:'start'})}};
 let from=null;
 $('fm').addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.matches('input')){e.preventDefault();step(e.target)}});

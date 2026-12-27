@@ -130,7 +130,7 @@ header .in{display:flex;align-items:center;gap:4px;min-height:44px}h1{margin:0}#
 <p class="n">PVR and SVR use the Fick output. Assumed VO₂ can differ substantially from measured VO₂. Initials stay out of the copied report. Verify results before charting.</p></section>
 <section><h2>Saved studies</h2><ul id="list"></ul><p class="n">A study saves by itself once every number is in, and edits update that entry while the initials and most of the numbers stay the same. Press Clear before the next patient. Saved only on this device, in this browser or app. Anyone who can open it here can see them. Clearing website data or removing the app deletes them.</p></section></div></div></main></div>
 <div id="fick" role="tabpanel" aria-labelledby="t_fick" hidden><main class="band eqp"><div class="in">
-<section><h2>Fick output and index</h2><div class="pt" id="fkf"></div><details id="fkd" open><summary>Work out BSA from height and weight</summary><div class="pt" id="fkb"></div></details><div class="res" id="fkr"></div><p class="say" id="fks" role="status"></p><div class="b"><button type="button" id="fkc">Clear</button></div>
+<section><h2>Fick output and index</h2><div class="pt" id="fkf"></div><div class="res" id="fkr"></div><p class="say" id="fks" role="status"></p><div class="b"><button type="button" id="fkc">Clear</button></div>
 <p class="n">For a repeat sat on the same patient, change only the mixed venous sat. Press Clear before the next patient. Nothing here is saved.</p></section>
 <p class="n">Same math as the full calculator, with an assumed VO₂ of 125 mL/min per m². Cardiac index = 125 ÷ (13.6 × Hgb × (SaO₂ − mixed venous sat)), with saturations as decimals. Output is index × BSA. A true mixed venous sat comes from the PA port; a central line sat can differ. Fick may not be valid on VA-ECMO or with a shunt.</p>
 </div></main></div>
@@ -391,8 +391,7 @@ header .in{display:flex;align-items:center;gap:4px;min-height:44px}h1{margin:0}#
 </dl><p class="n">Values are rounded as shown in the report before a cutoff is applied. The interpretation is a draft for you to confirm.</p></section></main></div>
 <script>{
 const $=x=>document.getElementById(x);
-const G=[['Patient',[['Heart rate',['hr'],'bpm'],['Systemic BP',['sbp','dbp'],'mmHg'],['BSA',['bsa'],'m²'],['Hemoglobin',['hgb'],'g/dL'],['SaO₂',['sao'],'%'],['PA sat',['pas'],'%']],
-['Work out BSA from height and weight',[['Height',['ht'],'cm'],['Weight',['wt'],'kg']]]],
+const G=[['Patient',[['Heart rate',['hr'],'bpm'],['Systemic BP',['sbp','dbp'],'mmHg'],['Height',['ht'],'cm'],['Weight',['wt'],'kg'],['BSA',['bsa'],'m²'],['Hemoglobin',['hgb'],'g/dL'],['SaO₂',['sao'],'%'],['PA sat',['pas'],'%']]],
 ['Pressures',[['RA mean',['ra'],'mmHg'],['RV',['rvs','rvd'],'mmHg'],['PA',['pasy','pad'],'mmHg'],['PCWP mean',['pw'],'mmHg']],
 ['Measured means and Fick assumptions',[['Measured MAP',['mapm'],'mmHg'],['Measured mean PA',['mpam'],'mmHg'],['Assumed VO₂',['vo'],'mL/min/m²'],['O₂ constant',['k'],'mL/g']]]],
 ['Thermodilution',[['Cardiac output',['tco'],'L/min'],['Cardiac index',['tci'],'L/min/m²']]]];
@@ -415,7 +414,7 @@ document.addEventListener('input',whint);
 const names={sbp:'systolic',dbp:'diastolic',rvs:'systolic',rvd:'diastolic',pasy:'systolic',pad:'diastolic'};
 const ph={},def={vo:125,k:1.36};
 const row=([l,ids,u])=>`<div class="f"><label for="${ids[0]}">${l}${ids[0]=="sbp"||ids[0]=="pasy"?`<small id="m_${ids[0]}"></small>`:ids[0]=="wt"||ids[0]=="ht"?`<small id="wh_${ids[0]}"></small>`:""}</label><span>${ids.map(i=>`<input id="${i}" inputmode="decimal" aria-label="${l} ${names[i]||''}" placeholder="${ph[i]||(names[i]||'').slice(0,3)}" value="${def[i]||''}">`).join('/')}${ids[0]=='wt'?WUB:ids[0]=='ht'?HUB:`<i>${u}</i>`}</span></div>`;WB.push('wt');
-$('fm').innerHTML=`<section><div class="f"><label for="init"><b>Patient initials</b></label><span><input id="init" maxlength="5" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="next" style="width:96px"></span></div></section><section class="sup"><h2>Support during the study</h2><div id="sup"></div><p class="n" id="hint" role="status"></p></section>`+G.map(([h,r,m])=>`<section><h2>${h}</h2>${r.map(row).join('')}${m?`<details${m[1][0][1][0]=='ht'?' open':''}><summary>${m[0]}</summary>${m[1].map(row).join('')}</details>`:''}</section>`).join('');
+$('fm').innerHTML=`<section><div class="f"><label for="init"><b>Patient initials</b></label><span><input id="init" maxlength="5" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="next" style="width:96px"></span></div></section><section class="sup"><h2>Support during the study</h2><div id="sup"></div><p class="n" id="hint" role="status"></p></section>`+G.map(([h,r,m])=>`<section><h2>${h}</h2>${r.map(row).join('')}${m?`<details><summary>${m[0]}</summary>${m[1].map(row).join('')}</details>`:''}</section>`).join('');
 const all=[...$('fm').querySelectorAll('input:not(#init)')];
 // support: name -> [prefix, unit, alternative unit]
 const SUP=[['ino','Inotropes',{Milrinone:['','mcg/kg/min'],Dobutamine:['','mcg/kg/min'],Dopamine:['','mcg/kg/min'],Epinephrine:['','mcg/kg/min','mcg/min'],Norepinephrine:['','mcg/kg/min','mcg/min'],Other:0}],
@@ -702,8 +701,7 @@ document.querySelectorAll('[data-ptclear]').forEach(b=>b.onclick=()=>{for(const 
 $('cx').oninput=contrast;$('vf').oninput=valve;$('sf').oninput=shunt;
 $('vt').onclick=e=>{const v=e.target.dataset.v;if(!v||v==vv)return;vv=v;$('vt').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));$('v_t').value='';$('v_mg').value='';vform();valve()};
 // ---- quick Fick: output and index only
-$('fkf').innerHTML=inp('fk_',[['Mixed venous sat','sv','%'],['SaO₂','sa','%'],['Hemoglobin','hg','g/dL'],['BSA','bs','m²']]);
-$('fkb').innerHTML=inp('fk_',[['Height<small id="wh_fk_ht"></small>','ht',HUB],['Weight<small id="wh_fk_wt"></small>','wt',WUB]]);HTB.push('fk_ht');WB.push('fk_wt');
+$('fkf').innerHTML=inp('fk_',[['Mixed venous sat','sv','%'],['SaO₂','sa','%'],['Hemoglobin','hg','g/dL'],['Height<small id="wh_fk_ht"></small>','ht',HUB],['Weight<small id="wh_fk_wt"></small>','wt',WUB],['BSA','bs','m²']]);HTB.push('fk_ht');WB.push('fk_wt');
 function qfick(){const sv=gv('fk_sv'),sa=gv('fk_sa'),hg=gv('fk_hg'),bs=gv('fk_bs'),w=[];
  if([sv,sa].some(x=>x>100||x<=1))w.push('Enter saturations as percents, such as 65');else if(sa<=sv)w.push('Mixed venous sat must be below SaO₂');
  if(hg===0||hg>25)w.push('Check the hemoglobin, in g/dL');if(bs===0||bs>4)w.push('Check the BSA, in m²');

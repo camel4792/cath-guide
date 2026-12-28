@@ -7,7 +7,7 @@ For any change:
 
 Never edit the artifact copy directly. If the artifact was changed elsewhere, bring that change into `index.html` first.
 
-Andrew uses this as a home screen app on an iPhone with a Dynamic Island. iOS blurs a strip that reaches below `safe-area-inset-top`, so a bar pinned right at that inset looks blurry. In `display-mode:standalone` the title and tabs are fixed and only the tab panels scroll. Keep it that way. On his phone the blur reached about 25px below the inset, so the first text starts about 38px below it.
+Andrew uses this as a home screen app on an iPhone with a Dynamic Island. iOS blurs a strip that reaches about 25px below `safe-area-inset-top`, unless a solid, full-width, fixed element of at least 11px sits at the very top (it checks the top centre, 4px down, and a pseudo-element was not enough). `#topbar` is that element; keep it on top and opaque, and put nothing narrower over it. In `display-mode:standalone` the title and tabs are fixed and only the tab panels scroll. Keep it that way.
 
 Structure: a main screen (`#home`) links to sections. `SEC` lists each section and its pages; pages are `#p-<id>` addresses. Page ids must not clash with calculator input ids (`rvs`, `pas`, `sao`...). Data lives in arrays: `WR` wires, `CT` catheters (`CK` marks diagnostic or guide), `MD` doses, `SC` drug scenarios, `VW` waveforms, `ST` stent limits.
 

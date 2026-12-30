@@ -116,7 +116,7 @@ header .in{display:flex;align-items:center;gap:4px;min-height:44px}h1{margin:0}#
 @media(display-mode:standalone){#gl h2{scroll-margin-top:0!important}html,body{overflow:hidden}:root{height:100vh;padding-bottom:0}body{height:100%;display:flex;flex-direction:column}header,nav{flex:none}#topbar{display:block;position:fixed;z-index:6;top:0;left:0;right:0;width:100%;margin:0;padding:0;height:max(12px,env(safe-area-inset-top,0px));background:#123a6b;pointer-events:none}header{padding-top:calc(max(12px,env(safe-area-inset-top,0px)) + 6px);padding-bottom:0}h1{font-size:22px}nav{position:relative;top:0}
 [role=tabpanel],#home{flex:1;overflow:hidden auto;overscroll-behavior:contain;scroll-padding-top:12px}main{padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}}
 @media(max-width:680px){.cols{grid-template-columns:minmax(0,1fr)}}
-#hf{display:block;width:100%;border:0;height:var(--hh,80vh)}#heart{background:light-dark(#fff,#13263a)}@media(display-mode:standalone){#heart{overflow:hidden;padding-bottom:max(0px,calc(env(safe-area-inset-bottom,0px) - 12px))}#hf{height:100%}}
+#hf{display:block;width:100%;border:0;height:var(--hh,80vh)}#heart{background:light-dark(#fff,#13263a)}@media(display-mode:standalone){#heart{overflow:hidden;padding-bottom:max(0px,calc(env(safe-area-inset-bottom,0px) - 12px))}#hf{height:100%}.h3d header{padding-top:calc(max(12px,env(safe-area-inset-top,0px)) + 26px)}}
 </style>
 </head><body class="menu">
 <div id="topbar" aria-hidden="true"></div>
@@ -491,7 +491,7 @@ $('gw').addEventListener('animationend',()=>{$('gw').style.animation='none'});//
 const app=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches,trail=[];
 function show(n){if(n!=here){pos[here]=[scrollY,$(here).scrollTop];if(n=='home'){homeAt=performance.now();for(const k in pos)if(k!='home')delete pos[k]}}here=n;const sec=SEC.find(x=>x[1].includes(n));
  tabs.forEach(x=>{const on=x==n;$(x).hidden=!on;const t=$('t_'+x);if(t){t.hidden=!sec||!sec[1].includes(x);t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1}});
- $('ttl').textContent=sec?sec[0]:'Cath Guide';document.body.classList.toggle('menu',!sec);$('bk').hidden=!sec;$('nav').hidden=!sec||sec[1].length<2;
+ $('ttl').textContent=sec?sec[0]:'Cath Guide';document.body.classList.toggle('menu',!sec);document.body.classList.toggle('h3d',n=='heart');$('bk').hidden=!sec;$('nav').hidden=!sec||sec[1].length<2;
  const[a,b]=pos[n]||[0,0];scrollTo(0,a);$(n).scrollTop=b;const tb=$('t_'+n);if(tb){const bx=tb.parentNode;bx.scrollTo({left:tb.offsetLeft-bx.offsetLeft-(bx.clientWidth-tb.offsetWidth)/2})};heart3(n)}
 // state h marks a page opened from the menu, so the back arrow can go back instead of adding a second menu to the history
 const go2=(n,swap)=>{if(app){if(n=='home')trail.length=0;else if(!swap)trail.push(here);show(n);try{history.replaceState(null,'','#p-'+n)}catch{}return}const h=swap?history.state:{h:here=='home'};try{history[swap?'replaceState':'pushState'](h,'','#p-'+n)}catch{}show(n)};

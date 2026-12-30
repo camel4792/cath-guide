@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Coronary angles</title>
+<meta name="claude:search" content="Interactive 3D heart for learning coronary anatomy in fluoroscopy angles. Turn the heart by hand or tap a C-arm view such as RAO caudal or spider, slide the muscle from solid to see-through to a gray fluoro look, show both systems, the left system, or just the LAD, circumflex or right coronary, switch on the AV and interventricular groove rings, and tap a vessel for its name, course and territory.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef2f6,#0d1b29);--panel:light-dark(#fff,#13263a);--ink:light-dark(#10243a,#e8f0f8);--soft:light-dark(#4c6075,#a5b8cb);--rule:light-dark(#d5dde5,#2a4058);--on:#123a6b;--blue:light-dark(#174a86,#8fc1f7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0;overflow:hidden}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-user-select:none;user-select:none}
+#stage{position:relative;flex:1 1 0;overflow:hidden;touch-action:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline-offset:-4px;cursor:grab}
+#ang{max-width:calc(100% - 76px);position:absolute;left:max(16px,env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 10px);pointer-events:none;padding:6px 12px;border-radius:10px;background:color-mix(in srgb,var(--panel) 86%,transparent)}
+#ang h1{margin:0;font-size:24px;line-height:1.15;font-variant-numeric:tabular-nums}#ang p{margin:1px 0 0;font-size:14px;color:var(--soft)}
+#gv{position:absolute;left:max(16px,env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 74px);display:flex;gap:12px;white-space:nowrap;padding:4px 10px;border-radius:10px;background:color-mix(in srgb,var(--panel) 86%,transparent);font-size:13px;pointer-events:none}#gv div{display:flex;gap:6px;align-items:baseline}#gv i{flex:none;width:10px;height:10px;border-radius:50%}
+#lb span{position:absolute;left:0;top:0;padding:1px 7px;border-radius:9px;background:#10243ae0;color:#fff;font-size:13px;font-weight:600;white-space:nowrap;pointer-events:none}
+#info{position:absolute;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:10px;max-width:520px;padding:10px 46px 11px 14px;border-radius:12px;background:var(--panel);box-shadow:0 3px 16px rgb(6 24 48/.28);font-size:15px}
+#info b{display:block;font-size:17px}#info p{margin:2px 0 0}#info button{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;color:var(--soft);font-size:24px}
+#wait{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;color:var(--soft)}
+#pn{flex:none;background:var(--panel);border-top:1px solid var(--rule);padding:10px max(16px,env(safe-area-inset-left,0px)) max(9px,calc(env(safe-area-inset-bottom,0px) - 6px)) max(16px,env(safe-area-inset-right,0px));display:grid;gap:10px}
+button{font:600 15px/1.2 inherit;font-family:inherit;color:var(--ink);cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.sg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--rule);border-radius:9px;overflow:hidden}.sg button{min-height:44px;border:0;border-left:1px solid var(--rule);background:none;font-size:15px;font-weight:600}.sg button:first-child{border-left:0}.sg :focus-visible{outline-offset:-3px}
+[aria-pressed=true]{background:var(--on)!important;color:#fff!important;border-color:var(--on)!important}
+#vw{display:flex;gap:8px;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}#vw::-webkit-scrollbar{display:none}#vw button,#tg button{flex:none;min-height:44px;padding:0 14px;border-radius:9px;border:1px solid var(--rule);background:none;font-size:15px;font-weight:600}
+#tg{display:grid;grid-template-columns:1fr 1fr 1fr 1.2fr;gap:7px}#tg button{padding:0 4px;font-size:14px}
+#sl input{width:100%;height:32px;margin:0;accent-color:light-dark(#123a6b,#5b9be0);display:block;touch-action:none}#sl div{display:flex;justify-content:space-between;margin-top:-4px}#sl button{border:0;background:none;color:var(--soft);font-size:14px;min-height:34px;padding:0 2px}
+#ab{position:absolute;z-index:2;right:max(8px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 8px);width:44px;height:44px;border:0;background:none;padding:0;font:italic 700 17px Georgia,serif}#ab::before{content:"";position:absolute;z-index:-1;inset:8px;border-radius:50%;background:color-mix(in srgb,var(--panel) 86%,transparent)}
+#abt{position:absolute;z-index:3;right:12px;left:12px;top:calc(env(safe-area-inset-top,0px) + 10px);max-width:480px;margin-left:auto;max-height:calc(100% - 20px);overflow:auto;padding:14px 16px;border-radius:12px;background:var(--panel);box-shadow:0 3px 20px rgb(6 24 48/.35);font-size:14px;-webkit-user-select:text;user-select:text}#abt b{font-size:17px}#abt p{margin:6px 0}#abt button{min-height:44px;padding:0 18px;border-radius:9px;border:1px solid var(--rule);background:none}a{color:var(--blue)}
+[hidden]{display:none!important}
+@media(min-width:860px){body{flex-direction:row}#pn{width:350px;align-content:start;gap:18px;border-top:0;border-left:1px solid var(--rule);padding-top:calc(env(safe-area-inset-top,0px) + 20px);overflow-y:auto}#vw{flex-wrap:wrap;margin:0;padding:0}}
+@media(max-height:720px) and (max-width:859px){#pn{gap:5px;padding-top:7px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 4px)}#info{font-size:13px;padding-block:6px}#info b{font-size:15px}#sl div{margin-top:-8px}}
+@media(max-height:560px) and (max-width:859px){#pn{gap:6px}#vw button{min-height:40px}}
+</style></head><body>
+<div id="stage"><canvas id="cv" tabindex="0" role="img" aria-label="3D heart with coronary arteries. Drag to turn it, pinch to zoom, or use the arrow keys."></canvas><div id="lb" aria-hidden="true"></div>
+<div id="ang"><h1 id="a1">RAO 0</h1><p id="a2"></p></div><div id="gv" hidden></div>
+<div id="info" role="status" hidden><b id="i1"></b><p id="i2"></p><button type="button" id="ix" aria-label="Close">×</button></div>
+<button type="button" id="ab" aria-label="About this heart" aria-expanded="false">i</button><div id="abt" role="dialog" aria-label="About this heart" hidden><b>About this heart</b><p>One right-dominant heart, for learning the layout. The left-dominant version is adapted from it: the circumflex is extended by hand around the back, and the right coronary is cut short. Real hearts vary, so it can’t match a given patient. Fluoro is a drawing of the look, not an X-ray simulation, and the catheter path is approximate.</p><p>Shapes: BodyParts3D, © 2008 Life Science Integrated Database Center, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 Japan</a>. Trimmed, simplified, recolored and split into named branches. The adapted shapes carry the same license.</p><button type="button" id="abx">Close</button></div>
+<p id="wait">Loading the heart…</p></div>
+<div id="pn">
+<div class="sg" id="sd" role="group" aria-label="Which arteries to show"><button type="button" data-s="B">Both</button><button type="button" data-s="L">Left</button><button type="button" data-s="LAD">LAD</button><button type="button" data-s="CX">Circ</button><button type="button" data-s="R">RCA</button></div>
+<div id="vw" role="group" aria-label="C-arm views"></div>
+<div id="sl"><input type="range" id="t" min="0" max="100" value="45" aria-label="Heart muscle, from solid to fluoro"><div><button type="button" data-t="0">Solid heart</button><button type="button" data-t="45">See-through</button><button type="button" data-t="100">Fluoro</button></div></div>
+<div id="tg" role="group" aria-label="Show"><button type="button" id="b_n" aria-pressed="true">Names</button><button type="button" id="b_g" aria-pressed="false">Grooves</button><button type="button" id="b_c" aria-pressed="false">Keep color</button><button type="button" id="b_d" aria-pressed="false">Left dominant</button></div>
+</div>
+<script src="heart.js"></script>
+<script type="module">
+import * as T from './three.module.min.js';
+const $=i=>document.getElementById(i),H=window.HEART,D=Math.PI/180,cv=$('cv'),stage=$('stage'),lerp=(a,b,x)=>a+(b-a)*Math.min(1,Math.max(0,x));
+// id: [side, color, name, where it runs and what it feeds, label text, label position along the vessel]
+const V={
+LM:['L',0xa80f2a,'Left main','Leaves the left sinus and runs behind the pulmonary artery, then splits into the LAD and circumflex. Through them it feeds most of the left ventricle.','LM',.3],
+LAD:['L',0xc4122f,'LAD','Runs down the front groove between the ventricles to the apex. Feeds the anterior wall, the front of the septum and usually the apex.','LAD',.62],
+D1:['L',0xe0566a,'First diagonal','Leaves the LAD away from the septum and crosses the front of the left ventricle. Feeds the anterolateral wall.','D1',.6],
+D2:['L',0xe0566a,'Second diagonal','Same direction as the first, lower down. Feeds the anterolateral wall toward the apex.','D2',.55],
+S:['L',0xe0566a,'Septals','Leave the LAD and dive straight into the septum, feeding its front part. Diagonals stay on the surface; septals don’t.','Septals',.5],
+LCx:['L',0x1b8a5a,'Circumflex','Runs in the left groove between the atrium and ventricle, around the back. Feeds the lateral wall through its marginals. Small on this heart.','LCx',.6],
+OM1:['L',0x3fae7c,'First obtuse marginal','Leaves the circumflex groove and runs over the lateral wall toward the apex.','OM1',.75],
+OM2:['L',0x3fae7c,'Second obtuse marginal','The larger, lower marginal here. Feeds the lateral and posterolateral wall.','OM2',.7],
+RCA:['R',0xe08a00,'Right coronary','Runs in the right groove between the atrium and ventricle, then under the heart to the crux. Feeds the right ventricle and, when dominant, the inferior wall.','RCA',.42],
+Conus:['R',0xf0b04a,'Conus branch','First branch, over the right ventricular outflow tract.','Conus',.7],
+RV:['R',0xf0b04a,'RV branches','Cross the front of the right ventricle and feed its free wall.','RV',.8],
+AM:['R',0xf0b04a,'Acute marginal','Runs along the lower edge of the right ventricle toward the apex.','AM',.5],
+PDA:['R',0xc97400,'PDA','Runs forward in the bottom groove between the ventricles, toward the LAD. Feeds the inferior wall and the back of the septum. From the right coronary here, so right dominant.','PDA',.5],
+SP:['R',0xe08a00,'Posterior septals','Rise from the PDA into the back of the septum.','Post. septals',.5],
+PL:['R',0xc97400,'Posterolateral branches','Continue past the crux to the back of the left ventricle.','PL',.7]};
+// how the text changes when the left system is dominant
+const LD={RCA:['Right coronary, small','Runs in the right groove and stops early, before the back of the heart. Here it feeds only the right ventricle.'],
+LCx:['Circumflex, dominant','Keeps going in the groove between atrium and ventricle, all the way around the back to the crux. Feeds the lateral and inferior walls.'],
+PDA:['Left PDA','Same groove as usual, but it comes off the end of the circumflex. Feeds the inferior wall and the back of the septum.'],
+SP:['Posterior septals','Rise from the left PDA into the back of the septum.'],
+PL:['Left posterolateral branches','Come off the circumflex as it rounds the back, and feed the back of the left ventricle.']};
+const LW={1:['Circumflex around the back, marginals','The heart is seen from its side and from below, so you can follow the big circumflex around the groove toward the PDA.'],
+3:['Left main split, big circumflex','You look up into the open ring between atria and ventricles. The circumflex runs around its lower edge to the PDA.'],
+5:['LAD, diagonals and the left PDA','You look down the septum. On this heart the end of the circumflex and the left PDA show at the bottom.'],
+7:['Small right coronary','It starts down the right groove and stops early. No PDA here is the clue to look for one on the left shots.'],
+8:['Small right coronary, RV branches','The right ventricular branches are still there, but nothing carries on to the back of the heart.'],
+9:['No crux from the right','A right coronary that ends early in this view means the PDA comes from somewhere else, usually the circumflex.']};
+// name, LAO (minus is RAO), cranial (minus is caudal), side, what it's for, why it looks that way
+const W=[
+['AP',0,0,'B','Starting point','The heart sits turned to its left, so even straight on you see mostly right ventricle.'],
+['RAO caudal',-35,-32,'L','Proximal LAD, circumflex and marginals','The heart is seen from its side and from below, so the circumflex and marginals open out under the LAD.'],
+['AP caudal',-10,-30,'L','Left main split, start of the marginals','Looking up from below pulls the circumflex down, away from the LAD.'],
+['Spider',45,-35,'L','Left main split, both ostia','You look up from the apex into the open ring between atria and ventricles. The left main comes toward you and its branches spread like legs.'],
+['AP cranial',-8,38,'L','Mid and distal LAD, septals, diagonals','Looking down from the head lays the LAD out lengthwise and lifts the circumflex out of the way.'],
+['LAO cranial',38,30,'L','LAD and where the diagonals leave it','You look down the septum. Septals go to one side of the LAD and diagonals to the other.'],
+['Left lateral',90,0,'L','Mid and distal LAD','The LAD runs along the front edge, against the breastbone side.'],
+['LAO',45,0,'R','Ostium, proximal and mid right coronary','You face the ring between atria and ventricles, so the right coronary makes its C shape.'],
+['RAO',-35,0,'R','Mid right coronary and RV branches','That ring is nearly edge-on, so the right coronary becomes a line and its RV branches run toward the apex.'],
+['AP cranial',0,38,'R','Crux, PDA and posterolateral split','Looking down from the head opens the bottom of the heart, where the right coronary divides.']];
+let lao=-30,cra=0,zoom=1,t=.45,side='B',names=true,grooves=false,color=false,sel=null,view=-1,anim=0,fresh=true,ld=false;
+if(!H)throw $('wait').textContent='The heart shapes didn’t load. Close the page and open it again.';
+const R=new T.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio||1,2));
+const S=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,1,1200),key=new T.DirectionalLight(0xffffff,2.3);S.add(new T.HemisphereLight(0xffffff,0x8a7a7a,1.6),key);
+const un=(s,A)=>new A(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer),geo={};
+for(const k in H.m){const g=new T.BufferGeometry(),p=Float32Array.from(un(H.m[k][0],Int16Array),x=>x/100);g.setAttribute('position',new T.BufferAttribute(p,3));g.setIndex(new T.BufferAttribute(un(H.m[k][1],Uint16Array),1));g.computeVertexNormals();geo[k]=g}
+// heart and great vessels: a front shell (depth first, then color) plus thin layers that build up like an X-ray
+const GRAY=new T.Color(0x4b4e50),big=[];
+for(const [k,c] of [['wall',0xc98b80],['ao',0xd8695f],['pa',0x8fa3c9],['svc',0x7a93c4],['ivc',0x7a93c4]]){
+ const pre=new T.Mesh(geo[k],new T.MeshBasicMaterial({colorWrite:false,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1})),sh=new T.Mesh(geo[k],new T.MeshStandardMaterial({color:c,roughness:.62,transparent:true,side:T.DoubleSide})),ly=new T.Mesh(geo[k],new T.MeshStandardMaterial({color:c,roughness:.8,transparent:true,depthWrite:false,side:T.DoubleSide}));
+ pre.renderOrder=6;sh.renderOrder=7;ly.renderOrder=4;pre.material.transparent=true;S.add(pre,sh,ly);big.push({pre,sh,ly,c:new T.Color(c)})}
+const sp=new T.Mesh(geo.spine,new T.MeshStandardMaterial({color:0x55595c,roughness:1,transparent:true,depthWrite:false,side:T.DoubleSide}));sp.renderOrder=1;S.add(sp);
+// parts: [shape, vessel, dominance it belongs to (blank for both)]
+const PT=[...Object.keys(V).map(k=>[k,k,'']),['RCAd','RCA','r'],['CRX','PL','r'],['RCAt','RCA','l'],['LCxd','LCx','l']].map(([s,k,d])=>{const m=new T.Mesh(geo['v_'+s],new T.MeshStandardMaterial({roughness:.5,side:T.DoubleSide}));m.renderOrder=3;S.add(m);return{m,k,d,s}});
+// the dominant artery is a little wider and the other a little narrower
+for(const p of PT){const by={LCx:.35,RCA:-.3}[p.s];if(!by)continue;const g=p.m.geometry,a=g.attributes.position.array,n=g.attributes.normal.array,b=Float32Array.from(a,(x,i)=>x+n[i]*by);p.alt=g.clone();p.alt.setAttribute('position',new T.BufferAttribute(b,3));p.reg=g}
+const FL={PDA:0x137046,SP:0x1b8a5a,PL:0x137046},sideOf=k=>ld&&FL[k]?'L':V[k][0],col=k=>ld&&FL[k]||V[k][1],inUse=p=>shown(p.k)&&(!p.d||p.d==(ld?'l':'r')),txt=k=>ld&&LD[k]||[V[k][2],V[k][3]];
+const v3=a=>new T.Vector3(...a),L=H.l;
+// groove rings
+const RG={AV:['ringAV',0x7b4fd6,'AV groove'],IV:['ringIV',0x0f8fc4,'Septal groove']};
+for(const k in RG){const P=L[RG[k][0]].map(v3),c=P.reduce((a,b)=>a.add(b),new T.Vector3()).divideScalar(P.length),g=new T.Group(),cu=new T.CatmullRomCurve3(P,true),n=new T.Vector3(),f=[];
+ P.forEach((p,i)=>{const q=P[(i+1)%P.length];n.add(p.clone().sub(c).cross(q.clone().sub(c)));f.push(...c.toArray(),...p.toArray(),...q.toArray())});n.normalize();
+ const tb=new T.Mesh(new T.TubeGeometry(cu,160,.85,8,true),new T.MeshBasicMaterial({color:RG[k][1]})),fg=new T.BufferGeometry();fg.setAttribute('position',new T.Float32BufferAttribute(f,3));
+ const ds=new T.Mesh(fg,new T.MeshBasicMaterial({color:RG[k][1],transparent:true,opacity:.16,depthWrite:false,side:T.DoubleSide}));tb.renderOrder=3;ds.renderOrder=5;g.add(tb,ds);S.add(g);RG[k].push(g,n)}
+// catheter: up the descending aorta, over the arch, into the ostium (approximate path)
+const lm=L.LM[0],rc=L.RCA[0],up=[...L.desc.filter(p=>p[2]>-95&&p[2]<52).reverse().filter((_,i)=>i%6==0),...[...L.arch].reverse().filter((_,i)=>i%5==2)];
+const cath={L:[[-15,-1,48],[-20,-3,36],[-18,-3,30],[-12,0,28],[-4,2,30],lm],R:[[-9,2,48],[-6,6,38],[-6,5,29],[-9,-2,23],rc]};
+const CM=new T.MeshStandardMaterial({color:0x1b1d1f,roughness:.7,transparent:true});
+for(const k in cath){const m=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([...up,...cath[k]].map(v3)),260,.95,8),CM);m.renderOrder=3;S.add(m);cath[k]=m}
+// what each button shows: both systems, one system, or one left vessel with its branches (the left main stays, as the starting point)
+const ONE={LAD:k=>/^(LM|LAD|D1|D2|S)$/.test(k),CX:k=>/^(LM|LCx|OM1|OM2)$/.test(k)||(ld&&!!FL[k])},sys=()=>ONE[side]?'L':side;
+const shown=k=>side=='B'||(ONE[side]?ONE[side](k):sideOf(k)==side);
+const ray=new T.Raycaster(),dir=new T.Vector3();let bgS=new T.Color(),W0=1,H0=1,base=1;
+const dark=()=>{const d=document.documentElement.dataset.theme;return d?d=='dark':matchMedia('(prefers-color-scheme:dark)').matches};
+let req=0,settle=0;const paint=()=>{if(!req)req=requestAnimationFrame(draw)};
+function draw(){req=0;const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;if(w!=W0||h!=H0){W0=w;H0=h;R.setSize(w,h,false)}
+ // keep the heart in the space between the angle readout and the info card
+ base=h-($('info').hidden?0:$('info').offsetHeight+6);const tp=grooves?64:42,e=Math.max(Math.min(230,h-tp),base-tp),px=Math.min(w/128,e/124)*zoom,cx=w/2,cy=tp+e/2;cam.left=-cx/px;cam.right=(w-cx)/px;cam.top=cy/px;cam.bottom=-(h-cy)/px;cam.updateProjectionMatrix();
+ const a=lao*D,c=cra*D;dir.set(Math.sin(a)*Math.cos(c),-Math.cos(a)*Math.cos(c),Math.sin(c));cam.position.copy(dir).multiplyScalar(500);cam.up.set(-Math.sin(a)*Math.sin(c),Math.cos(a)*Math.sin(c),Math.cos(c));cam.lookAt(0,0,0);
+ key.position.copy(cam.position).addScaledVector(cam.up,260).addScaledVector(new T.Vector3(Math.cos(a),Math.sin(a),0),-160);
+ const g=lerp(0,1,(t-.55)/.45),shell=t<.45?lerp(1,.2,t/.45):lerp(.2,0,(t-.45)/.35),lay=t<.12?0:lerp(0,.085,(t-.12)/.4);
+ bgS.set(dark()?0x0d1b29:0xeef2f6).lerp(new T.Color(0xc3c6c8),g);S.background=bgS;
+ for(const b of big){b.pre.visible=b.sh.visible=shell>.004;b.sh.material.opacity=shell;b.ly.visible=lay>0;b.ly.material.opacity=lay;for(const m of [b.sh,b.ly])m.material.color.copy(b.c).lerp(GRAY,g)}
+ sp.visible=g>.02;sp.material.opacity=.065*g;
+ for(const p of PT){const k=p.k,m=p.m.material;p.m.visible=inUse(p);if(p.alt)p.m.geometry=ld?p.alt:p.reg;m.color.set(col(k));const dim=sel&&sel!=k;if(!color)m.color.lerp(new T.Color(0x202224),sel==k?0:g);m.emissive.set(sel==k?col(k):0);m.emissiveIntensity=sel==k?.45:0;m.transparent=!!dim;m.opacity=dim?.38:1}
+ for(const k in cath){cath[k].visible=sys()==k&&g>.02}CM.opacity=.8*g;
+ let gt='';for(const k in RG){RG[k][3].visible=grooves;const o=Math.abs(RG[k][4].dot(dir));gt+=`<div><i style="background:#${RG[k][1].toString(16).padStart(6,'0')}"></i><span>${RG[k][2]}: <b>${o<.3?'edge-on':o>.75?'open ring':'tilted'}</b></span></div>`}$('gv').hidden=!grooves;$('gv').innerHTML=gt;
+ R.render(S,cam);readout();labels(false);clearTimeout(settle);settle=setTimeout(()=>labels(true),90)}
+function readout(){const r=Math.round(lao),q=Math.round(cra),x=r==0?'':(r>0?'LAO ':'RAO ')+Math.abs(r),y=q==0?'':(q>0?'cranial ':'caudal ')+Math.abs(q);$('a1').textContent=x&&y?x+', '+y:x||(y?'AP, '+y:'AP');
+ $('a2').textContent=Math.abs(r)>100?'Past C-arm range':view>=0?W[view][0]:fresh?'Drag to turn. Tap a vessel.':'';if(ld)$('a2').textContent=($('a2').textContent&&!fresh?$('a2').textContent+' · ':'')+'Left dominant';$('a2').hidden=!$('a2').textContent}
+const spans={},at={};for(const k in V){const e=spans[k]=document.createElement('span');e.textContent=V[k][4];$('lb').append(e);const P=L[k];at[k]=v3(P[Math.min(P.length-1,Math.floor(P.length*V[k][5]))])}
+const aL={};for(const [k,l,f] of [['RCA','RCAs',.6],['LCx','LCxd',.35]]){const P=L[l];aL[k]=v3(P[Math.floor(P.length*f)])}const pos=k=>ld&&aL[k]||at[k];
+const order=['LM','LAD','LCx','RCA','PDA','D1','OM1','PL','AM','OM2','D2','RV','Conus','S','SP'],hid={};
+function labels(full){if(full&&t<.3){for(const k of order){ray.set(pos(k).clone().addScaledVector(dir,400),dir.clone().negate());const h=ray.intersectObject(big[0].ly.visible?big[0].ly:big[0].sh)[0];hid[k]=h&&h.distance<396.5}}else if(t>=.3)for(const k of order)hid[k]=false;
+ const box=[],o=sel?[sel,...order.filter(k=>k!=sel)]:order;for(const k of o){const e=spans[k];if(!shown(k)||(!names&&k!=sel)||(hid[k]&&k!=sel)){e.hidden=true;continue}
+ const p=pos(k).clone().project(cam),x=(p.x+1)/2*W0,y=(1-p.y)/2*H0,w=e.textContent.length*8+16;let ok=0;for(const [dx,dy] of k=='SP'?[[-w-14,-11],[-w-14,8]]:[[8,-11],[-w-8,-11],[-w/2,-30],[-w/2,10]]){const q=[x+dx,y+dy,x+dx+w,y+dy+21];if(q[0]>2&&q[2]<W0-2&&q[1]>2&&q[3]<base-2&&!box.some(b=>q[0]<b[2]+2&&q[2]>b[0]-2&&q[1]<b[3]+2&&q[3]>b[1]-2)){box.push(q);e.style.transform=`translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px)`;ok=1;break}}
+ e.hidden=!ok;e.style.background=k==sel?'#'+col(k).toString(16).padStart(6,'0'):''}}
+function info(a,b){$('info').hidden=!a;if(a){$('i1').textContent=a;$('i2').textContent=b}}
+function pick(x,y){const r=cv.getBoundingClientRect();let f=null;for(const [dx,dy] of [[0,0],[5,0],[-5,0],[0,5],[0,-5],[8,8],[-8,8],[8,-8],[-8,-8],[13,0],[-13,0],[0,13],[0,-13]]){ray.setFromCamera(new T.Vector2((x+dx-r.left)/r.width*2-1,1-(y+dy-r.top)/r.height*2),cam);const h=ray.intersectObjects(PT.filter(inUse).map(p=>p.m))[0];if(!h)continue;if(t<.3){const w=ray.intersectObject(big[0].sh)[0];if(w&&w.distance<h.distance-3)continue}f=PT.find(p=>p.m==h.object).k;break}
+ sel=f;f?info(...txt(f)):info();paint()}
+const say=()=>ld&&LW[view]||[W[view][4],W[view][5]];
+function chips(){$('vw').innerHTML=W.map((w,i)=>side=='B'||w[3]=='B'||w[3]==sys()?`<button type="button" data-v="${i}" aria-pressed="${i==view}">${w[0]}${side=='B'&&w[0]=='AP cranial'?(w[3]=='L'?', left':', right'):''}</button>`:'').join('');document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==side))}
+function fly(a,c){cancelAnimationFrame(anim);const A=lao,C=cra,Z=zoom,t0=performance.now();let d=((a-A+540)%360)-180;if(matchMedia('(prefers-reduced-motion:reduce)').matches){lao=a;cra=c;zoom=1;return paint()}
+ const f=n=>{const u=Math.min(1,(n-t0)/800),e=u*u*(3-2*u);lao=A+d*e;cra=lerp(C,c,e);zoom=lerp(Z,1,e);if(lao>180)lao-=360;if(lao<-180)lao+=360;paint();if(u<1)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)}
+$('vw').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;fresh=false;view=+b.dataset.v;sel=null;document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x==b));const w=W[view];info(...say());fly(w[1],w[2])};
+$('sd').onclick=e=>{const s=e.target.dataset.s;if(!s)return;side=s;if(sel&&!shown(sel)){sel=null;info()}if(view>=0&&side!='B'&&W[view][3]!='B'&&W[view][3]!=sys()){view=-1;if(!sel)info()}chips();paint()};
+$('t').oninput=e=>{t=e.target.value/100;paint()};$('sl').onclick=e=>{const v=e.target.dataset.t;if(v!=null){const A=t,B=v/100,t0=performance.now();const f=n=>{const u=Math.min(1,(n-t0)/600);t=lerp(A,B,u);$('t').value=t*100;paint();if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)}};
+const tog=(b,f)=>$(b).onclick=e=>{const v=e.currentTarget.getAttribute('aria-pressed')!='true';e.currentTarget.setAttribute('aria-pressed',v);f(v);paint()};tog('b_n',v=>names=v);tog('b_g',v=>grooves=v);tog('b_c',v=>color=v);tog('b_d',v=>{ld=v;if(sel&&!shown(sel))sel=null;sel?info(...txt(sel)):view>=0&&!$('info').hidden?info(...say()):info()});
+const ab=o=>{$('abt').hidden=!o;$('ab').setAttribute('aria-expanded',o);(o?$('abx'):$('ab')).focus()};$('ab').onclick=()=>ab(true);$('abx').onclick=()=>ab(false);$('abt').onkeydown=e=>{if(e.key=='Escape')ab(false)};
+$('ix').onclick=()=>{sel=null;info();paint()};
+function free(){fresh=false;cancelAnimationFrame(anim);if(view>=0){view=-1;document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',false));if(!sel)info()}}
+function turn(dx,dy){free();lao-=dx;if(lao>180)lao-=360;if(lao<-180)lao+=360;cra=Math.max(-88,Math.min(88,cra+dy));paint()}
+// inside Cath Guide, a swipe in from the left edge goes back to the menu
+let edge=null;const inApp=parent!==window;
+const pt=new Map();let moved=0,gap=0;
+cv.onpointerdown=e=>{if(inApp&&e.pointerType=='touch'&&e.clientX<24&&!pt.size){edge=[e.clientX,e.clientY];return}cv.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size==1)moved=0;else moved=99;gap=0};
+cv.onpointermove=e=>{const p=pt.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];if(pt.size==1){moved+=Math.hypot(dx,dy);if(moved>6)turn(dx*.45,dy*.45)}pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size==2){const [a,b]=[...pt.values()],g=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap){zoom=Math.max(.7,Math.min(4,zoom*g/gap));paint()}gap=g}};
+cv.onpointerup=e=>{if(edge){const go=e.clientX-edge[0]>60&&Math.abs(e.clientY-edge[1])<90;edge=null;if(go)parent.postMessage('cath-back','*');return}pt.delete(e.pointerId);if(moved<=6&&!pt.size)pick(e.clientX,e.clientY)};cv.onpointercancel=e=>{edge=null;pt.delete(e.pointerId)};
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.7,Math.min(4,zoom*Math.exp(-e.deltaY*.0015)));paint()},{passive:false});
+cv.onkeydown=e=>{const k={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,-5],ArrowDown:[0,5]}[e.key];if(k){e.preventDefault();turn(...k)}};
+const ro=new ResizeObserver(paint);ro.observe(stage);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',paint);const mo=new MutationObserver(paint);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+chips();$('wait').hidden=true;paint();
+</script>
+<script>setTimeout(()=>{const w=document.getElementById('wait');if(!w.hidden)w.textContent='The 3D view didn’t load. Check your connection, then close the page and open it again.'},15000)</script>
+</body></html>

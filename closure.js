@@ -154,7 +154,7 @@ const run=(box,d,alt)=>{const n=d.k.length,calm=matchMedia('(prefers-reduced-mot
  const loop=x=>{raf=0;if(!on)return;if(!cv.offsetParent){on=false;btn();return}const dt=Math.max(0,Math.min(.05,(x-last)/1000||0));last=x;T+=dt;t+=dt;if(t>=read(i)){if(i<n-1){i++;t=0;ui()}else if(t>read(i)+6){on=false;btn()}}draw(dt);if(on)raf=requestAnimationFrame(loop)};
  const go=()=>{on=true;last=performance.now();btn();if(!raf)raf=requestAnimationFrame(loop)},stop=()=>{on=false;cancelAnimationFrame(raf);raf=0;btn()};
  q('.bt').onclick=e=>{const a=e.target.dataset.a;if(!a)return;if(a=='p'){if(on)return stop();if(i==n-1&&t>=d.k[i][4]){i=0;t=0;ui()}return go()}if(a=='n')i=Math.min(n-1,i+1);else if(t<1.2||calm)i=Math.max(0,i-1);t=calm?99:0;ui();calm?draw(0):go()};
- ui();draw(0);calm?0:go();box._stop=stop;box._at=(a,b)=>{stop();i=a;t=b;T=1.3;ui();draw(.02)};new ResizeObserver(()=>on||draw(0)).observe(cv)};
+ ui();draw(0);if(!calm){on=false;btn();const io=new IntersectionObserver(e=>{if(e.some(v=>v.isIntersecting)){io.disconnect();if(!raf&&!i&&!t)go()}},{threshold:.5});io.observe(cv)}box._stop=stop;box._at=(a,b)=>{stop();i=a;t=b;T=1.3;ui();draw(.02)};new ResizeObserver(()=>on||draw(0)).observe(cv)};
 window.closer=(box,name)=>run(box,DV[name],'Animated drawing of how '+name+' closes the artery');
 // shared with trouble.js
 window.CGA={WD,HT,mix,cl,ez,rnd,line,curve,hose,cyl,beat,run,STEEL,NAVY,GREY,CLEAR,BLUE,TEAL,BLACK};

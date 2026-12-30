@@ -34,3 +34,5 @@ The name on the main screen is Cath Guide, drawn as outlines (`#wm`, the Outfit 
 Menu cards all look the same. The calculator is called RHC calculator and comes first, but in the same style as the rest; the quiz goes last.
 
 The Fick tab (`fick`, boxes `fk_*`) is only output and index, for quick use on rounds. Keep it that short. It must use the same constants and index cutoffs as the full calculator, and it saves nothing. There and in the full calculator, height and weight are ordinary boxes just above BSA, not behind a button; Andrew asked for this. The jump to the next box skips them, so typing goes from blood pressure to BSA.
+
+Advanced hemodynamics for the entered patient (`adv`) sits at the very bottom of the calculator, collapsed. Andrew rarely needs it but wants it there. The Reference tab keeps the formulas and ranges.

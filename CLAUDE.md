@@ -1,4 +1,4 @@
-`index.html` is the single original of the Cath Guide app (it began as the right heart cath calculator; keep the repository name so the address and home screen app keep working). Its Claude artifact copy is https://claude.ai/artifact/LStmSR1uSFGm1BrUEXuYmF. Andrew wants the two to always match.
+`index.html` is the single original of the Cath Guide app (it began as the right heart cath calculator). The repository was renamed from `rhc-calculator` to `cath-guide` on 2026-12-30, so the site is now https://camel4792.github.io/cath-guide/. Don't rename it again: each rename breaks the address and any home screen app added from it. Its Claude artifact copy is https://claude.ai/artifact/LStmSR1uSFGm1BrUEXuYmF. Andrew wants the two to always match.
 
 For any change:
 1. Pull `main` first, so edits made on GitHub are kept.

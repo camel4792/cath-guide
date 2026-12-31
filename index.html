@@ -397,7 +397,7 @@ header .in{display:flex;align-items:center;gap:4px;min-height:44px}h1{margin:0}#
 <script src="trouble.js"></script>
 <script src="leg.js"></script>
 <script src="more.js"></script>
-<script src="bifurcation.js"></script>
+<script src="bifur.js"></script>
 <script src="imaging.js"></script>
 <script>{
 const $=x=>document.getElementById(x);
@@ -742,7 +742,7 @@ let opens;// opens a step-by-step animation inside a list item
 {opens=(id,make)=>$(id).addEventListener('toggle',e=>{const b=e.target.querySelector?.('.dv');if(!b)return;if(e.target.open)b.firstChild?0:make(b);else b._stop?.()},true);
 opens('cd',b=>closer(b,b.dataset.dv));opens('bl',b=>trouble(b,b.dataset.dv));
 addEventListener('hashchange',()=>document.querySelectorAll('.dv').forEach(b=>b._stop?.()))}
-// ---- bifurcation stenting: the animations are in bifurcation.js
+// ---- bifurcation stenting: the animations are in bifur.js
 $('bfl').innerHTML=[['Provisional','One stent, and only treat the branch if it needs it'],['T and TAP','A second stent after provisional','T suits angles near 90 degrees. TAP isn’t recommended below about 70, because too much stent sticks out.'],['Culotte (DK mini)','Two stents overlapped in the proximal vessel','Works poorly when the main vessel is much bigger than the branch, because the branch stent can’t open that far.'],['DK crush','Double kissing crush, for complex disease','For the second rewire, sources split between a proximal or middle cell and a distal one. For the first, they agree: not distal, which can leave a gap at the carina.']].map(([n,h,c])=>`<details class="it md"><summary><span><b>${n}</b><span class="hd">${h}</span></span></summary><div class="dv" data-dv="${n}"></div>${c?`<p class="w">${c}</p>`:''}</details>`).join('');
 opens('bfl',b=>bifur(b,b.dataset.dv));
 // ---- IVUS and OCT pictures, drawn in imaging.js

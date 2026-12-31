@@ -204,7 +204,5 @@ T['Retroperitoneal bleed']={z:{sh:1,hm:0,lk:0,bp:1,hd:0,cx:0,b:0,cs:0,ds:0},
  ['CT only if stable. Don’t send a low pressure to the scanner. Many stop on their own as the space fills, so watch in the ICU with repeat blood counts.',[170,104,1.0],[['hd',0,.2,.9]],[],3.6,F],
  ['Still dropping? Take an angiogram from another site, and put a balloon across the leak.',[165,100,1.3],[['cx',1,.4,2],['b',1,2.2,3.2],['lk',0,2.6,3.2]],[['wire from the other side',250,40,172,26,1.6],['balloon',282,120,166,98,3]],4.6,F],
  ['Then a covered stent or a coil. Vascular surgery if that fails.',[165,104,1.25],[['b',0,.3,1],['cs',1,1,2.2],['hm',.85,2,5],['bp',1,2.4,4.6]],[['covered stent',282,120,166,98,2.2]],5,F]]};
-// shared with bifurcation.js
-Object.assign(window.CGA,{off,grad,fat,fibres,heartBg,view,edge,cell});
 window.TROUBLE=Object.keys(T);window.trouble=(box,name)=>run(box,T[name],'Animated drawing of the problem and the fix: '+name);
 }

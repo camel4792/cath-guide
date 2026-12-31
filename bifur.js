@@ -1,7 +1,15 @@
 // ---- bifurcation stenting, step by step, about 14 units to a mm. Main vessel runs left to right (centre y 100), the branch leaves downward at 52 degrees.
 // Steps work the same way as in closure.js: [caption, camera [x, y, zoom], moves [name, to, from second, to second], labels, seconds].
 // Stents are rings of struts wrapped on a tube, front and back, so they bend, open, get crushed and part around a balloon the way the caption says.
-{const {WD,HT,mix,cl,ez,rnd,line,curve,hose,run,STEEL,grad,view,edge,cell,heartBg}=window.CGA,CY=100,RP=29,RD=22,RB=17,dx=.616,dy=.788,at=(t,o=0)=>[188+dx*t-dy*o,100+dy*t+dx*o];
+{const {WD,HT,mix,cl,ez,rnd,line,curve,hose,run,STEEL}=window.CGA,CY=100,RP=29,RD=22,RB=17,dx=.616,dy=.788,at=(t,o=0)=>[188+dx*t-dy*o,100+dy*t+dx*o];
+// The background and small tools are copied from trouble.js on purpose: a device can hold an older saved copy of another file, so this one only leans on closure.js.
+const off=(mk,k=3)=>{let c;return()=>{if(c)return c;c=document.createElement('canvas');c.width=(WD+80)*k;c.height=(HT+60)*k;const g=c.getContext('2d');g.scale(k,k);g.translate(40,30);mk(g);return c}};
+const grad=(g,x0,y0,x1,y1,...c)=>{const h=g.createLinearGradient(x0,y0,x1,y1);c.forEach((q,i)=>h.addColorStop(i/(c.length-1),q));return h};
+const fat=(g,r,x0,x1,y0,y1,n)=>{for(let i=0;i<n;i++){const x=mix(x0,x1,r()),y=mix(y0,y1,r()),a=4+r()*6,b=3.5+r()*4;g.beginPath();g.ellipse(x,y,a,b,r()*3,0,7);const h=g.createRadialGradient(x-a*.3,y-b*.4,1,x,y,a);h.addColorStop(0,'#fdeab6');h.addColorStop(1,'#f0c777');g.fillStyle=h;g.fill();g.strokeStyle='rgba(190,130,50,.35)';g.lineWidth=.7;g.stroke()}};
+const fibres=(g,r,y0,y1,n,x0=-40,x1=WD+40)=>{for(let i=0;i<n;i++){const x=mix(x0,x1,r()),y=mix(y0,y1,r()),l=22+r()*55,q=Math.sin(x/70)*7;g.strokeStyle=r()>.5?'rgba(255,205,190,.28)':'rgba(95,20,22,.24)';g.lineWidth=.7+r()*1.2;g.beginPath();g.moveTo(x,y+q);g.quadraticCurveTo(x+l/2,y+q+(r()-.5)*8,x+l,y+Math.sin((x+l)/70)*7);g.stroke()}};
+const view=(g,cam)=>{g.save();g.translate(WD/2,HT/2);g.scale(cam[2],cam[2]);g.translate(-cam[0],-cam[1])},edge=g=>{const v=g.createRadialGradient(WD/2,HT/2,HT*.45,WD/2,HT/2,WD*.62);v.addColorStop(0,'rgba(40,10,10,0)');v.addColorStop(1,'rgba(40,10,10,.26)');g.fillStyle=v;g.fillRect(0,0,WD,HT)};
+const heartBg=off(g=>{const r=rnd(11);g.fillStyle=grad(g,0,-30,0,46,'#b9cbd4','#dfe8ea');g.fillRect(-40,-30,WD+80,80);g.fillStyle=grad(g,0,46,0,92,'#f4d48c','#efc274');g.fillRect(-40,46,WD+80,150);fat(g,r,-40,WD+40,50,178,420);g.fillStyle=grad(g,0,176,0,292,'#b9524d','#8f3230');g.beginPath();g.moveTo(-40,182);for(let x=-40;x<=WD+40;x+=10)g.lineTo(x,180+Math.sin(x/45)*3);g.lineTo(WD+40,300);g.lineTo(-40,300);g.fill();fibres(g,r,186,292,330)});
+const cell=(g,x,y,k,a)=>{g.beginPath();g.ellipse(x,y,k*1.25,k*.78,a,0,7);g.fillStyle='rgba(226,72,72,.72)';g.fill();g.beginPath();g.ellipse(x,y,k*.55,k*.32,a,0,7);g.fillStyle='rgba(140,18,26,.6)';g.fill()};
 const PX=189,CX=227,sm=(a,b,v)=>ez(cl((v-a)/(b-a)));// the opening runs from PX to the carina at CX
 const top=x=>CY-mix(RP,RD,sm(188,226,x)),low=x=>CY+(x<PX?RP:RD);
 // lumen outline grown by o, as one path

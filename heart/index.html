@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Coronary angles</title>
-<script>if(parent!==window)document.documentElement.classList.add('in')</script>
+<script>if(parent!==window)document.documentElement.classList.add('in');if(/[?&]tour/.test(location.search))document.documentElement.classList.add('tour')</script>
 <meta name="claude:search" content="Interactive 3D heart for learning coronary anatomy in fluoroscopy angles. Turn the heart by hand or tap a C-arm view such as RAO caudal or LAO caudal (spider), slide the muscle from solid to see-through to a gray fluoro look, show both systems, the left system, or just the LAD, circumflex or right coronary, switch on the AV and interventricular groove rings, and tap a vessel for its name, course and territory.">
 <style>
 :root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);color-scheme:light dark;--bg:light-dark(#eef2f6,#0d1b29);--panel:light-dark(#fff,#13263a);--ink:light-dark(#10243a,#e8f0f8);--soft:light-dark(#4c6075,#a5b8cb);--rule:light-dark(#d5dde5,#2a4058);--on:#123a6b;--blue:light-dark(#174a86,#8fc1f7)}
@@ -32,6 +32,8 @@ button{font:600 15px/1.2 inherit;font-family:inherit;color:var(--ink);cursor:poi
 #ab{position:absolute;z-index:2;right:max(8px,env(safe-area-inset-right,0px));top:calc(var(--st) + 8px);width:44px;height:44px;border:0;background:none;padding:0;font:italic 700 17px Georgia,serif}#ab::before{content:"";position:absolute;z-index:-1;inset:8px;border-radius:50%;background:color-mix(in srgb,var(--panel) 86%,transparent)}
 #abt{position:absolute;z-index:3;right:12px;left:12px;top:calc(var(--st) + 10px);max-width:480px;margin-left:auto;max-height:calc(100% - 20px);overflow:auto;padding:14px 16px;border-radius:12px;background:var(--panel);box-shadow:0 3px 20px rgb(6 24 48/.35);font-size:14px;-webkit-user-select:text;user-select:text}#abt b{font-size:17px}#abt p{margin:6px 0}#abt button{min-height:44px;padding:0 18px;border-radius:9px;border:1px solid var(--rule);background:none}a{color:var(--blue)}
 [hidden]{display:none!important}
+/* the angiogram at the top of the main screen is this page with everything but the picture put away */
+.tour #pn,.tour #ang,.tour #ab,.tour #lb,.tour #wait,.tour #info{display:none}.tour body{background:#c3c6c8}
 @media(min-width:860px){body{flex-direction:row}#pn{width:350px;border-top:0;border-left:1px solid var(--rule);padding-top:calc(var(--st) + 20px);overflow-y:auto}.pg{gap:16px}#b_m{display:none}#ln{grid-template-columns:1fr}#mo,#mo[data-shut]{display:grid;position:static;padding:0;border:0;box-shadow:none}#vw,.sc{flex-wrap:wrap;margin:0;padding:0}}
 @media(max-height:600px) and (max-width:859px){#info{font-size:13px;padding-block:6px}#info b{font-size:15px}.pg{gap:4px}}
 </style></head><body>
@@ -141,6 +143,7 @@ for(const k in RG){const P=L[RG[k][0]].map(v3),c=P.reduce((a,b)=>a.add(b),new T.
  const ds=new T.Mesh(fg,new T.MeshBasicMaterial({color:RG[k][1],transparent:true,opacity:.16,depthWrite:false,side:T.DoubleSide}));tb.renderOrder=3;ds.renderOrder=5;g.add(tb,ds);S.add(g);RG[k].push(g,n)}
 // catheter: up the descending aorta, over the arch, into the ostium (approximate path)
 const lm=L.LM[0],rc=L.RCA[0],up=[...L.desc.filter(p=>p[2]>-95&&p[2]<52).reverse().filter((_,i)=>i%6==0),...[...L.arch].reverse().filter((_,i)=>i%5==2)];
+const lo=up[0];up.unshift([lo[0],lo[1],lo[2]-170],[lo[0],lo[1],lo[2]-110],[lo[0],lo[1],lo[2]-50]);// carries the shaft off the bottom of the picture in every view
 const cath={L:[[-15,-1,48],[-20,-3,36],[-18,-3,30],[-12,0,28],[-4,2,30],lm],R:[[-9,2,48],[-6,6,38],[-6,5,29],[-9,-2,23],rc]};
 const CM=new T.MeshStandardMaterial({color:0x1b1d1f,roughness:.7,transparent:true});
 for(const k in cath){const m=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([...up,...cath[k]].map(v3)),260,.95,8),CM);m.renderOrder=3;S.add(m);cath[k]=m}
@@ -157,12 +160,16 @@ const CG={};for(const k in H.c){const c=H.c[k],n=c.p.length,mk=(col,op)=>new T.M
 function tubeOf(c,u,W=1){const P=c.p.map((p,i)=>new T.Vector3(lerp(c.q[i][0],p[0],u),lerp(c.q[i][1],p[1],u),lerp(c.q[i][2],p[2],u))),SG=10,pos=[],col=[],ix=[],n=new T.Vector3(.31,.52,.79),w=new T.Vector3(),d=new T.Vector3();
  P.forEach((p,i)=>{d.copy(P[Math.min(i+1,P.length-1)]).sub(P[Math.max(i-1,0)]).normalize();n.addScaledVector(d,-n.dot(d)).normalize();w.crossVectors(d,n);const on=u>.985&&c.t[i]=='1',tip=i>P.length-6,k=on?[.07,.62,.25]:tip?[.75,.78,.82]:[.1,.22,.42];for(let j=0;j<SG;j++){const a=j/SG*2*Math.PI,x=Math.cos(a),y=Math.sin(a);pos.push(p.x+(n.x*x+w.x*y)*W,p.y+(n.y*x+w.y*y)*W,p.z+(n.z*x+w.z*y)*W);col.push(...k)}if(i)for(let j=0;j<SG;j++){const a=(i-1)*SG+j,b=(i-1)*SG+(j+1)%SG;ix.push(a,b,a+SG,b,b+SG,a+SG)}});
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setIndex(ix);g.computeVertexNormals();return g}
+// ---- the main screen's angiogram: the left coronary stays centred, whole, at one size, while the view turns
+const TOUR=document.documentElement.classList.contains('tour'),TP=['LM','LAD','D1','D2','S','LCx','OM1','OM2'].flatMap(k=>L[k].filter((_,i)=>i%2==0));
+const ext=(la,cg)=>{const a=la*D,c=cg*D,q=[1e9,-1e9,1e9,-1e9];for(const p of TP){const x=p[0]*Math.cos(a)+p[1]*Math.sin(a),y=-p[0]*Math.sin(a)*Math.sin(c)+p[1]*Math.cos(a)*Math.sin(c)+p[2]*Math.cos(c);q[0]=Math.min(q[0],x);q[1]=Math.max(q[1],x);q[2]=Math.min(q[2],y);q[3]=Math.max(q[3],y)}return q};
+let TW=0,TH=0;const frameTour=(w,h)=>{if(!TW)for(const v of W){const q=ext(v[1],v[2]);TW=Math.max(TW,q[1]-q[0]);TH=Math.max(TH,q[3]-q[2])}const s=Math.min(w*.82/TW,h*.62/TH),q=ext(lao,cra);return[s,w/2-s*(q[0]+q[1])/2,h*.4+s*(q[2]+q[3])/2]};
 const ray=new T.Raycaster(),dir=new T.Vector3();let bgS=new T.Color(),W0=1,H0=1,base=1;
 const dark=()=>{const d=document.documentElement.dataset.theme;return d?d=='dark':matchMedia('(prefers-color-scheme:dark)').matches};
 let req=0,settle=0;const paint=()=>{if(!req)req=requestAnimationFrame(draw)};
 function draw(){req=0;const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;if(w!=W0||h!=H0){W0=w;H0=h;R.setSize(w,h,false)}
  // keep the heart in the space between the angle readout and the info card
- base=h-($('info').hidden?0:$('info').offsetHeight+6);const tp=root?44:grooves?54:26,e=Math.max(Math.min(230,h-tp),base-tp),px=lerp(Math.min(w/128,e/124),Math.min(w/50,e/57),rt)*zoom,cx=w/2,cy=tp+e/2;cam.left=-cx/px;cam.right=(w-cx)/px;cam.top=cy/px;cam.bottom=-(h-cy)/px;cam.updateProjectionMatrix();
+ base=h-($('info').hidden?0:$('info').offsetHeight+6);const tp=root?44:grooves?54:26,e=Math.max(Math.min(230,h-tp),base-tp);let px=lerp(Math.min(w/128,e/124),Math.min(w/50,e/57),rt)*zoom,cx=w/2,cy=tp+e/2;if(TOUR)[px,cx,cy]=frameTour(w,h);cam.left=-cx/px;cam.right=(w-cx)/px;cam.top=cy/px;cam.bottom=-(h-cy)/px;cam.updateProjectionMatrix();
  const a=lao*D,c=cra*D;dir.set(Math.sin(a)*Math.cos(c),-Math.cos(a)*Math.cos(c),Math.sin(c));ctr.set(0,0,0).lerp(RC,rt);cam.position.copy(dir).multiplyScalar(500).add(ctr);cam.up.set(-Math.sin(a)*Math.sin(c),Math.cos(a)*Math.sin(c),Math.cos(c));cam.lookAt(ctr);
  key.position.copy(dir).multiplyScalar(500).addScaledVector(cam.up,260).addScaledVector(new T.Vector3(Math.cos(a),Math.sin(a),0),-160);
  const fl=root&&rm=='fl',g=root?+fl:lerp(0,1,(t-.55)/.45),shell=root?0:t<.45?lerp(1,.2,t/.45):lerp(.2,0,(t-.45)/.35),lay=root?(fl?.05:0):t<.12?0:lerp(0,.085,(t-.12)/.4);
@@ -232,7 +239,13 @@ $('rs').onclick=e=>{const o=e.target.dataset.o;if(!o||o==cs)return;cs=o;cat=CK()
 $('ct').onclick=e=>{if(e.target.id=='b_k'){cmp=!cmp;rchips();$('b_k').focus();paint();return}const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;rchips();rinfo();engage()};
 $('rv').onclick=e=>{const b=e.target.closest('[data-r]');if(b)fly(RV[b.dataset.r][1],RV[b.dataset.r][2])};
 $('rm').onclick=e=>{const m=e.target.dataset.m;if(m){rm=m;rchips();paint()}};
-chips();$('wait').hidden=true;paint();
+chips();$('wait').hidden=true;
+if(TOUR){t=1;side='L';names=false;const Q=['LAO cranial','LAO','Left lateral','LAO caudal','AP caudal','AP','RAO caudal','RAO','RAO cranial','AP cranial'].map(n=>W.find(v=>v[0].replace(/ \(.*/,'')==n)),HOLD=2200,RATE=21,tell=n=>parent.postMessage({tour:n,la:lao,cg:cra},'*');[lao,cra]=Q[0].slice(1);
+ let i=0,el=0,lt=0,on=false,id=0;window.__tour=(a,c)=>{on=false;cancelAnimationFrame(id);lao=a;cra=c;draw()};
+ const tick=n=>{if(!on)return;id=requestAnimationFrame(tick);el+=lt?Math.min(60,n-lt):0;lt=n;if(el<HOLD)return;const a=Q[i],b=Q[(i+1)%Q.length],T=Math.max(1100,Math.hypot(b[1]-a[1],b[2]-a[2])/RATE*1000+500),u=Math.min(1,(el-HOLD)/T),k=500/T,p=u<k?u*u/(2*k*(1-k)):u>1-k?1-(1-u)*(1-u)/(2*k*(1-k)):(u-k/2)/(1-k);
+  lao=lerp(a[1],b[1],p);cra=lerp(a[2],b[2],p);draw();if(u<1)tell('');else{i=(i+1)%Q.length;el=0;tell(b[0].replace(/ \(.*/,''))}};
+ draw();requestAnimationFrame(()=>{draw();tell(Q[0][0])});new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v==on)return;on=v;lt=0;cancelAnimationFrame(id);if(on)id=requestAnimationFrame(tick)}).observe(stage)}
+else paint();
 </script>
 <script>setTimeout(()=>{const w=document.getElementById('wait');if(!w.hidden)w.textContent='The 3D view didn’t load. Check your connection, then close the page and open it again.'},15000)</script>
 </body></html>

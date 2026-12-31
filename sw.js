@@ -7,7 +7,8 @@ self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method
  if(!font&&!mine)return;
  const key=font?r.url:u.origin+u.pathname.replace(/index\.html$/,'');
  e.respondWith((async()=>{const c=await caches.open(C),old=await c.match(key);
-  const net=fetch(r).then(x=>{if(x.ok||x.type=='opaque')e.waitUntil(c.put(key,x.clone()));return x});
+  // ask the server each time: the browser's own copy can be 10 minutes old, which hid updates
+  const net=(font?fetch(r):fetch(r,{cache:'no-cache'})).then(x=>{if(x.ok||x.type=='opaque')e.waitUntil(c.put(key,x.clone()));return x});
   if(!old)return net;
   if(font){net.catch(()=>{});return old}
   return Promise.race([net.then(x=>x.ok?x:old).catch(()=>old),new Promise(f=>setTimeout(f,3500,old))])})())});

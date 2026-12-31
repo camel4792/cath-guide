@@ -63,6 +63,6 @@ Picture quizzes are in `quizpix.js` (`CGQ`): reading OCT and IVUS, sizing, which
 
 `physio.js` adds the index comparison to the top of the Physiology page (`phys`): a running pressure monitor where each index (`IX`) shades the part of the beat it uses. Every number is worked out from the drawn curves by that index's own definition, so change `CASE` settings, never the displayed number. It also adds its own quiz questions and four glossary terms, so count them in the menu tile.
 
-3D heart layout (Andrew asked, 2026-12-30): the angle readout is one small line at the very top, and the bottom panel stays small (three short rows). Rarer controls go behind More, not in new rows. iOS reports the notch and home bar gaps inside the frame too, so `:root.in` sets them to zero there.
+3D heart layout (Andrew asked, 2026-12-30): the angle readout is one small line at the very top, and the bottom panel stays small (three short rows). Rarer controls go in the More drawer (`#mo`, slides up over the panel; Andrew asked for a drawer), not in new rows. iOS reports the notch and home bar gaps inside the frame too, so `:root.in` sets them to zero there.
 
 Abbreviations: `AB`, at the end of the main script, adds a small note under the section where a less common abbreviation first shows on a page. Andrew wants the obvious ones left out. Add new uncommon ones there; `ON` is for one that means different things on different pages.

@@ -82,3 +82,7 @@ Audit on 2026-12-30: every page was read through and the higher-risk facts were 
 Balloon pump tracings: Andrew doubted the first set and was right. The dip before the assisted beat must be a sharp V (a flat or U-shaped one means early deflation). They follow the JSCAI review, LITFL and the Vanderbilt timing sheet; the teal bar shows when the balloon is inflated.
 
 Access and closure is two tabs (Andrew asked, 2026-12-30): `acc` for getting in, `clo` for hemostasis (radial band, manual pressure) and the closure devices.
+
+`radial.js` (Seldinger technique on `acc`, two ways), `tamponade.js` (replaces the drawing of `T['Tamponade']` in `trouble.js`; the heart must show why fluid stops filling, which Andrew asked for) and `preclose.js` (two Perclose devices, under Closure devices) use the `CGA` player. Pre-close follows the ProStyle instructions, section 11.4.2: first device 30 degrees medial, second 30 degrees lateral, first knot first, no locking while the wire is in. Captions in the player can't hold `<b>`: it breaks onto its own line. `ratio.js` draws 1:1, 1:2, 1:3 and standby under one ECG on the balloon pump page; its pressures match `bok` in `waves.js`, whose dashed line (`gh`, `ghn`) is the same beats without the pump.
+
+In lists whose items hold an animation or a moving tracing, opening one closes the others, and the tapped one stays put on the screen (Andrew asked, 2026-12-30). Lists without animations keep several open.

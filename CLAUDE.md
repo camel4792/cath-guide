@@ -21,7 +21,7 @@ Step-by-step animations share `player`. Bifurcation techniques are in `BF` (part
 
 Every weight box has a kg/lb switch, shared across the app and back to kg on each opening. Add a new weight box to `WB`, build it with `WUB` and read it with `kgv`, which always gives kg. Saved studies hold kg. Height boxes (`HTB`, built with `HUB`, read with `cmv`) have a cm/in switch that works the same way; in the main calculator, read inputs with `base` and set them with `put`, so saved studies always hold cm and kg.
 
-Structural (`tavr`, `tsp`, `teer`, `laao`, `pfo`): valve tables are `S3`, `EV`, `NV` and Watchman sizes are `WM`; check them against the current instructions before changing them. The drawing at the top of the main screen is the coronary model turning through named views; it stops when hidden and with reduced motion.
+Structural (`tavr`, `tsp`, `teer`, `laao`, `pfo`): valve tables are `S3`, `EV`, `NV` and Watchman sizes are `WM`; check them against the current instructions before changing them. The angiogram on the main screen stops when hidden and shows a still with reduced motion.
 
 Pages with tabs change by a left or right swipe. In the home screen app (`app`), page changes are not added to the browser history, on purpose: iOS holds a frozen snapshot over the page after its own back swipe, which felt like a one second freeze. The app does its own left edge swipe (first 32px) with `trail` and `back()`. In a browser, normal history is used; don't set `history.scrollRestoration` to manual, which can make iOS hold the snapshot longer. Going back must land the menu where it was.
 
@@ -29,7 +29,7 @@ Quiz (`quiz`; it must not be called pimp mode): written questions are in `QA` as
 
 Glossary terms are in `GL`: term, other names, meaning, kind (`GK`), page id or blank. They show up last in the main search. The letter bar (`ga`) sits outside the page panel so it stays fixed. Update the count on the menu tile when adding terms. Write definitions in formal clinical language, as in a cardiology text; Andrew asked for this. Keep them short.
 
-The name on the main screen is Cath Guide, drawn as outlines (`#wm`, the Outfit typeface, light and bold) above a guidewire with a J-tip. The `h1` still holds the name for screen readers.
+The main screen (Andrew's pick from four mockups on 2026-12-30): always true black `#000` for his OLED phone, in light and dark mode; a drawn left coronary angiogram at the top that fades to black at both ends, and slowly turns through all ten views, holding on each; the name over the bottom fade (`#wm`, outlines of the Outfit typeface); then two columns of dark cards with the line symbols on light squares. Other pages keep their blue header. The `h1` still holds the name for screen readers. Frames are in `angio/frames.json` with `angio/still.webp` as the fallback, made by `heart/source/home_angio.js` then `home_angio.py`; remake both if the 3D heart changes, and publish both to the artifact.
 
 Menu cards all look the same. The calculator is called RHC calculator and comes first, but in the same style as the rest; the quiz goes last.
 
@@ -58,3 +58,7 @@ Saved copies can be out of step: after an update a device may run a new file bes
 Picture quizzes are in `quizpix.js` (`CGQ`): reading OCT and IVUS, sizing, which view, which vessel, which view next, and leg vessels. Andrew wants as many realistic pictures as possible. Sizing answers must follow the rules on the IVUS and OCT pages, and each frame is drawn to the size written on it. Angiogram stills are in `quiz/` (L or R, then the view), made from the 3D heart in fluoro; arrow places are in % of the picture, so remake both together. A question's progress key is its last part in `add`; never change it.
 
 `physio.js` adds the index comparison to the top of the Physiology page (`phys`): a running pressure monitor where each index (`IX`) shades the part of the beat it uses. Every number is worked out from the drawn curves by that index's own definition, so change `CASE` settings, never the displayed number. It also adds its own quiz questions and four glossary terms, so count them in the menu tile.
+
+3D heart layout (Andrew asked, 2026-12-30): the angle readout is one small line at the very top, and the bottom panel stays small (three short rows). Rarer controls go behind More, not in new rows. iOS reports the notch and home bar gaps inside the frame too, so `:root.in` sets them to zero there.
+
+Abbreviations: `AB`, at the end of the main script, adds a small note under the section where a less common abbreviation first shows on a page. Andrew wants the obvious ones left out. Add new uncommon ones there; `ON` is for one that means different things on different pages.

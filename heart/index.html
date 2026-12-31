@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Coronary angles</title>
-<meta name="claude:search" content="Interactive 3D heart for learning coronary anatomy in fluoroscopy angles. Turn the heart by hand or tap a C-arm view such as RAO caudal or spider, slide the muscle from solid to see-through to a gray fluoro look, show both systems, the left system, or just the LAD, circumflex or right coronary, switch on the AV and interventricular groove rings, and tap a vessel for its name, course and territory.">
+<meta name="claude:search" content="Interactive 3D heart for learning coronary anatomy in fluoroscopy angles. Turn the heart by hand or tap a C-arm view such as RAO caudal or LAO caudal (spider), slide the muscle from solid to see-through to a gray fluoro look, show both systems, the left system, or just the LAD, circumflex or right coronary, switch on the AV and interventricular groove rings, and tap a vessel for its name, course and territory.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#eef2f6,#0d1b29);--panel:light-dark(#fff,#13263a);--ink:light-dark(#10243a,#e8f0f8);--soft:light-dark(#4c6075,#a5b8cb);--rule:light-dark(#d5dde5,#2a4058);--on:#123a6b;--blue:light-dark(#174a86,#8fc1f7)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -78,24 +78,26 @@ LCx:['Circumflex, dominant','Keeps going in the groove between atrium and ventri
 PDA:['Left PDA','Same groove as usual, but it comes off the end of the circumflex. Feeds the inferior wall and the back of the septum.'],
 SP:['Posterior septals','Rise from the left PDA into the back of the septum.'],
 PL:['Left posterolateral branches','Come off the circumflex as it rounds the back, and feed the back of the left ventricle.']};
-const LW={1:['Circumflex around the back, marginals','The heart is seen from its side and from below, so you can follow the big circumflex around the groove toward the PDA.'],
-3:['Left main split, big circumflex','You look up into the open ring between atria and ventricles. The circumflex runs around its lower edge to the PDA.'],
-5:['LAD, diagonals and the left PDA','You look down the septum. On this heart the end of the circumflex and the left PDA show at the bottom.'],
-7:['Small right coronary','It starts down the right groove and stops early. No PDA here is the clue to look for one on the left shots.'],
-8:['Small right coronary, RV branches','The right ventricular branches are still there, but nothing carries on to the back of the heart.'],
-9:['No crux from the right','A right coronary that ends early in this view means the PDA comes from somewhere else, usually the circumflex.']};
-// name, LAO (minus is RAO), cranial (minus is caudal), side, what it's for, why it looks that way
+// left dominant wording, by view number then side
+const LW={5:{L:['Circumflex around the back, marginals','The heart is seen from its side and from below, so you can follow the big circumflex around the groove toward the PDA.']},
+8:{L:['Left main split, big circumflex','You look up into the open ring between atria and ventricles. The circumflex runs around its lower edge to the PDA.']},
+7:{L:['LAD, diagonals and the left PDA','You look down the septum. On this heart the end of the circumflex and the left PDA show at the bottom.'],R:['No split at the end','This is where a normal right coronary would divide. A small one stops short of it.']},
+6:{R:['Small right coronary','It starts down the right groove and stops early. No PDA here is the clue to look for one on the left shots.']},
+3:{R:['Small right coronary, RV branches','The right ventricular branches are still there, but nothing carries on to the back of the heart.']},
+4:{R:['No PDA from the right','The PDA that would lie along the bottom here comes off the circumflex instead.']},
+1:{R:['No crux from the right','A right coronary that ends early in this view means the PDA comes from somewhere else, usually the circumflex.']}};
+// The full set, always in this order and always all shown: name, LAO (minus is RAO), cranial (minus is caudal), then for the left and right system what it's for and why.
 const W=[
-['AP',0,0,'B','Starting point','The heart sits turned to its left, so even straight on you see mostly right ventricle.'],
-['RAO caudal',-35,-32,'L','Proximal LAD, circumflex and marginals','The heart is seen from its side and from below, so the circumflex and marginals open out under the LAD.'],
-['AP caudal',-10,-30,'L','Left main split, start of the marginals','Looking up from below pulls the circumflex down, away from the LAD.'],
-['Spider',45,-35,'L','Left main split, both ostia','You look up from the apex into the open ring between atria and ventricles. The left main comes toward you and its branches spread like legs.'],
-['AP cranial',-8,38,'L','Mid and distal LAD, septals, diagonals','Looking down from the head lays the LAD out lengthwise and lifts the circumflex out of the way.'],
-['LAO cranial',38,30,'L','LAD and where the diagonals leave it','You look down the septum. Septals go to one side of the LAD and diagonals to the other.'],
-['Left lateral',90,0,'L','Mid and distal LAD','The LAD runs along the front edge, against the breastbone side.'],
-['LAO',45,0,'R','Ostium, proximal and mid right coronary','You face the ring between atria and ventricles, so the right coronary makes its C shape.'],
-['RAO',-35,0,'R','Mid right coronary and RV branches','That ring is nearly edge-on, so the right coronary becomes a line and its RV branches run toward the apex.'],
-['AP cranial',0,38,'R','Crux, PDA and posterolateral split','Looking down from the head opens the bottom of the heart, where the right coronary divides.']];
+['AP',0,0,{L:['Left main, first look','The heart sits turned to its left, so even straight on, the LAD and circumflex overlap.'],R:['Not a usual right view','The right coronary is partly foreshortened. Turn to LAO.']}],
+['AP cranial',0,38,{L:['Mid and distal LAD, septals, diagonals','Looking down from the head lays the LAD out lengthwise and lifts the circumflex out of the way.'],R:['Crux, PDA and posterolateral split','Looking down from the head opens the bottom of the heart, where the right coronary divides.']}],
+['AP caudal',0,-30,{L:['Left main split, proximal LAD and circumflex','Looking up from below pulls the circumflex down, away from the LAD.'],R:['Not a usual right view','The end of the right coronary is seen end-on. Use a cranial view.']}],
+['RAO',-35,0,{L:['Overview, LAD along the top edge','You see the heart from its side, but the diagonals lie over the LAD. Tilt cranial or caudal to separate things.'],R:['Mid right coronary and RV branches','The ring between atria and ventricles is nearly edge-on, so the right coronary becomes a line and its RV branches run toward the apex.']}],
+['RAO cranial',-30,32,{L:['Mid and distal LAD, septals and diagonals','The LAD is long here, with the circumflex moved up out of the way.'],R:['PDA and posterolateral branches','The bottom of the heart opens up and the PDA is seen along its length.']}],
+['RAO caudal',-35,-32,{L:['Proximal LAD, circumflex and marginals','The heart is seen from its side and from below, so the circumflex and marginals open out under the LAD.'],R:['Not a usual right view','Its far branches overlap here. RAO or RAO cranial shows more.']}],
+['LAO',45,0,{L:['LAD on one side, circumflex on the other','Good for telling them apart, but the LAD points toward you and looks short. Tilt cranial.'],R:['Ostium, proximal and mid right coronary','You face the ring between atria and ventricles, so the right coronary makes its C shape.']}],
+['LAO cranial',38,30,{L:['LAD and where the diagonals leave it','You look down the septum. Septals go to one side of the LAD and diagonals to the other.'],R:['Distal right coronary and its split','The C shape, tilted so the PDA and posterolateral branches come apart.']}],
+['LAO caudal (spider)',45,-35,{L:['Left main split, both ostia','You look up from the apex into the open ring between atria and ventricles. The left main comes toward you and its branches spread like legs.'],R:['Not a usual right view','This one is for the left main. Use LAO or LAO cranial.']}],
+['Left lateral',90,0,{L:['Mid and distal LAD','The LAD runs along the front edge, against the breastbone side.'],R:['Mid right coronary, RV branches','The middle of the right coronary lies across the picture, with its RV branches heading to the front.']}]];
 let lao=-30,cra=0,zoom=1,t=.45,side='B',names=true,grooves=false,color=false,sel=null,view=-1,anim=0,fresh=true,ld=false;
 // root view: catheter id: [button, full name, where it rests, when it suits]
 const CA={
@@ -107,7 +109,7 @@ AR:['AR','Amplatz right','Leans on the opposite wall and comes across low. A bit
 ALR:['AL 0.75, 1','Amplatz left in the RCA','Along the opposite wall and down in the sinus. Strong support.','Upward or anterior RCA. Can dissect the ostium, so come out carefully.'],
 '3DRC':['3DRC','3DRC, no-torque right','Bends out of the flat plane, so the tip swings right by itself.','Upward or posterior RCA, or when a JR is hard to turn.'],
 MP:['MP','Multipurpose','One gentle bend, so the tip arrives pointing down.','Downward RCA. This one heads slightly up, so tip and vessel don’t line up.']};
-const RV=[['AP',0,0],['LAO',42,0],['RAO',-30,0],['Spider',45,-35],['From above',0,86]];
+const RV=[['AP',0,0],['LAO',42,0],['RAO',-30,0],['LAO caudal',45,-35],['From above',0,86]];
 let root=false,cs='L',cat='JL',rm='cut',rt=0,eng=1,cmp=false,ranim=0,saved=null;
 if(!H)throw $('wait').textContent='The heart shapes didn’t load. Close the page and open it again.';
 const R=new T.WebGLRenderer({canvas:cv,antialias:true,stencil:true});R.setPixelRatio(Math.min(devicePixelRatio||1,2));
@@ -192,12 +194,12 @@ function labels(full){for(const [e] of lm2)e.hidden=true;
 function info(a,b){$('info').hidden=!a;if(a){$('i1').textContent=a;$('i2').textContent=b}}
 function pick(x,y){if(root)return;const r=cv.getBoundingClientRect();let f=null;for(const [dx,dy] of [[0,0],[5,0],[-5,0],[0,5],[0,-5],[8,8],[-8,8],[8,-8],[-8,-8],[13,0],[-13,0],[0,13],[0,-13]]){ray.setFromCamera(new T.Vector2((x+dx-r.left)/r.width*2-1,1-(y+dy-r.top)/r.height*2),cam);const h=ray.intersectObjects(PT.filter(inUse).map(p=>p.m))[0];if(!h)continue;if(t<.3){const w=ray.intersectObject(big[0].sh)[0];if(w&&w.distance<h.distance-3)continue}f=PT.find(p=>p.m==h.object).k;break}
  sel=f;f?info(...txt(f)):info();paint()}
-const say=()=>ld&&LW[view]||[W[view][4],W[view][5]];
-function chips(){$('vw').innerHTML=W.map((w,i)=>side=='B'||w[3]=='B'||w[3]==sys()?`<button type="button" data-v="${i}" aria-pressed="${i==view}">${w[0]}${side=='B'&&w[0]=='AP cranial'?(w[3]=='L'?', left':', right'):''}</button>`:'').join('');document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==side))}
+const tell=k=>ld&&LW[view]?.[k]||W[view][3][k],say=()=>{if(side!='B')return tell(sys());const l=tell('L')[0],r=tell('R')[0],no=/^Not a/;return[W[view][0],`Left: ${l}. `+(no.test(r)?'Not usual for the right.':`Right: ${r}.`)]};
+function chips(){$('vw').innerHTML=W.map((w,i)=>`<button type="button" data-v="${i}" aria-pressed="${i==view}">${w[0]}</button>`).join('');document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==side))}
 function fly(a,c){cancelAnimationFrame(anim);const A=lao,C=cra,Z=zoom,t0=performance.now();let d=((a-A+540)%360)-180;if(matchMedia('(prefers-reduced-motion:reduce)').matches){lao=a;cra=c;zoom=1;return paint()}
  const f=n=>{const u=Math.min(1,(n-t0)/800),e=u*u*(3-2*u);lao=A+d*e;cra=lerp(C,c,e);zoom=lerp(Z,1,e);if(lao>180)lao-=360;if(lao<-180)lao+=360;paint();if(u<1)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)}
 $('vw').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;fresh=false;view=+b.dataset.v;sel=null;document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x==b));const w=W[view];info(...say());fly(w[1],w[2])};
-$('sd').onclick=e=>{const s=e.target.dataset.s;if(!s)return;side=s;if(sel&&!shown(sel)){sel=null;info()}if(view>=0&&side!='B'&&W[view][3]!='B'&&W[view][3]!=sys()){view=-1;if(!sel)info()}chips();paint()};
+$('sd').onclick=e=>{const s=e.target.dataset.s;if(!s)return;side=s;if(sel&&!shown(sel)){sel=null;info()}if(view>=0&&!sel&&!$('info').hidden)info(...say());const x=$('vw').scrollLeft;chips();$('vw').scrollLeft=x;paint()};
 $('t').oninput=e=>{t=e.target.value/100;paint()};$('sl').onclick=e=>{const v=e.target.dataset.t;if(v!=null){const A=t,B=v/100,t0=performance.now();const f=n=>{const u=Math.min(1,(n-t0)/600);t=lerp(A,B,u);$('t').value=t*100;paint();if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)}};
 const tog=(b,f)=>$(b).onclick=e=>{const v=e.currentTarget.getAttribute('aria-pressed')!='true';e.currentTarget.setAttribute('aria-pressed',v);f(v);paint()};tog('b_n',v=>names=v);tog('b_g',v=>grooves=v);tog('b_c',v=>color=v);tog('b_d',v=>{ld=v;if(sel&&!shown(sel))sel=null;sel?info(...txt(sel)):view>=0&&!$('info').hidden?info(...say()):info()});
 const ab=o=>{$('abt').hidden=!o;$('ab').setAttribute('aria-expanded',o);(o?$('abx'):$('ab')).focus()};$('ab').onclick=()=>ab(true);$('abx').onclick=()=>ab(false);$('abt').onkeydown=e=>{if(e.key=='Escape')ab(false)};

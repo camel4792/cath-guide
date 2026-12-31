@@ -81,17 +81,17 @@ const put=t=>[['mx',1,t,t+1.6],['bm',1,t+1.9,t+3],['m',1,t+1.9,t+3],['pm',2,t+1.
 const WIRE=[['wm',1,.2,1.6],['wb',1,1.3,2.9]];
 const BF={
 'Provisional':{t0:20,k:[
-['Wire both vessels, the harder one first. Prepare the main vessel.',W,WIRE,[['main vessel',300,40,300,84,.4],['side branch',120,232,250,190,1.4],['plaque',110,40,215,80,2.2]],3.6],
-['Stent the main vessel across the branch, sized 1:1 to the <b>distal</b> vessel. The branch wire is trapped behind it on purpose.',W,[['wj',1,0,.1],['wb',0,0,.1],...put(.4)],[['sized to here',300,38,276,80,3],['loose here',70,40,110,75,4.4],['trapped wire',84,224,140,127,4.8]],5.6],
+['Wire both vessels, the more difficult one first. Prepare the main vessel.',W,WIRE,[['main vessel',300,40,300,84,.4],['side branch',120,232,250,190,1.4],['plaque',110,40,215,80,2.2]],3.6],
+['Stent the main vessel across the branch, sized 1:1 to the <b>distal</b> vessel. The branch wire is jailed behind it intentionally.',W,[['wj',1,0,.1],['wb',0,0,.1],...put(.4)],[['sized to here',300,38,276,80,3],['loose here',70,40,110,75,4.4],['trapped wire',84,224,140,127,4.8]],5.6],
 ['<b>POT.</b> A bigger balloon, 1:1 to the proximal vessel, with its far shoulder right at the carina. It seats the stent and opens the cells over the branch.',N,[['bp',1,.4,1.8],['pt',1,.9,1.8],['ho',.35,1,1.9],...down('bp',3.2)],[['POT balloon',80,36,130,84,1.2,3.5],['far shoulder at the carina',250,226,226,120,1.4,3.5]],4],
-['Look at the branch. Good flow and no bad narrowing? Stop here, and pull the trapped wire gently.',W,[['wj',0,1,3]],[['often done here',90,38,150,76,.4],['good flow?',130,232,236,170,.7]],3.4],
-['Branch needs help: rewire through the cell <b>nearest the carina.</b> That pushes struts onto the ostium. Then take out the trapped wire.',O,[['wd',1,.4,2.6]],[['cell nearest the carina',240,232,219,117,1.6]],3.4],
+['Look at the branch. If flow is good and there is no significant stenosis, stop here and withdraw the jailed wire gently.',W,[['wj',0,1,3]],[['often done here',90,38,150,76,.4],['good flow?',130,232,236,170,.7]],3.4],
+['Branch needs help: rewire through the cell <b>nearest the carina.</b> That pushes struts onto the ostium. Then remove the jailed wire.',O,[['wd',1,.4,2.6]],[['cell nearest the carina',240,232,219,117,1.6]],3.4],
 ['Kiss the two balloons, sized to each branch. POT, side balloon, POT is the simpler option.',[196,116,1.35],[...kiss(.2),['ho',1,.4,1.2],['pb',2.5,.4,1.4]],[['each one high alone',80,34,210,150,.6,2],['then together',84,34,150,100,4.8,6.5]],7.4],
 ['Final POT to round the proximal stent back out.',N,pot(.3),[['final POT',80,36,130,84,.9,3]],3.4],
 ['One stent, open to both vessels.',O,[['wd',0,.2,1.2],['wm',0,.4,1.6]],[['clear opening',110,232,208,126,1.4]],2.6]]},
 'T and TAP':{t0:22,z:{wm:1,wd:1,mx:1,m:1,pt:1,ho:1,pm:2,pb:7},k:[
-['You have done provisional and the branch still isn’t right. It’s wired and its opening has been ballooned.',[205,124,1.35],[],[['branch still tight',104,226,226,160,.4]],2.4],
-['Bring a stent into the branch. Cover the whole opening and let it stick into the main vessel <b>as little as possible.</b> Leave a balloon waiting, not inflated, in the main vessel.',[205,120,1.35],[['bw',.12,.2,.9],['bx',1,.6,2.4]],[['balloon waiting',290,42,262,97,1],['just covers the opening',104,226,206,120,2.4]],3.4],
+['Provisional stenting is done and the branch result is still inadequate. The branch is wired and its ostium has been ballooned.',[205,124,1.35],[],[['branch still tight',104,226,226,160,.4]],2.4],
+['Bring a stent into the branch. Cover the whole opening and let it protrude into the main vessel <b>as little as possible.</b> Leave a balloon waiting, not inflated, in the main vessel.',[205,120,1.35],[['bw',.12,.2,.9],['bx',1,.6,2.4]],[['balloon waiting',290,42,262,97,1],['just covers the opening',104,226,206,120,2.4]],3.4],
 ['Deploy it.',[205,124,1.4],[['bb',1,.3,1.5],['b',1,.3,1.5],['pb',2,.3,1.5],...down('bb',2.6)],[['branch stent',100,226,230,160,1.2]],3.2],
 ['Pull its balloon back a little and inflate high to flare the opening.',O,[['bf',1,.4,1.5],['fl',1,.6,1.5],...down('bf',2.6)],[['flare',100,226,204,130,1.2]],3.2],
 ['Kiss right away with the balloon already waiting. No rewiring needed, which is the big advantage.',[196,116,1.35],[['bw',0,0,.3],['k1',.12,0,.3],...kiss(.3)],[['kiss',80,34,150,100,5,6.5]],7.4],
@@ -110,15 +110,15 @@ const BF={
 ['Two layers in the overlap, one layer in each branch, and full cover at the carina.',[190,112,1.4],[['wd',0,.2,1.2],['wm',0,.4,1.6]],[['two layers here',90,36,168,78,1.2],['covered carina',282,226,227,122,1.6]],3]]},
 'DK crush':{t0:-4,k:[
 ['Wire both vessels and prepare both. Put a balloon in the main vessel <b>before</b> you stent the branch.',W,[...WIRE,['pm',6,2.6,3.4],['pb',4.5,2.6,3.4],['bp',.03,3,3.8]],[['crush balloon waiting',100,36,150,97,3.4]],4.4],
-['Stent the branch with <b>2 to 3 mm</b> sticking into the main vessel. Less than that can miss the opening.',[195,120,1.35],[['bx',1,.2,2],['bb',1,2.3,3.4],['b',1,2.3,3.4],['pb',2,2.3,3.4],...down('bb',4.4)],[['2 to 3 mm out',90,34,192,96,3.4]],5],
-['Pull the stent balloon back a little and inflate higher. Take a picture and fix any distal problem now, while you still can.',O,[['bf',1,.4,1.5],['fl',.6,.6,1.5],...down('bf',2.6)],[['flare',100,226,204,130,1.2]],3.4],
-['Take out the branch balloon and wire. Inflate the main balloon to <b>crush</b> the part sticking out against the wall.',[190,112,1.5],[['wb',0,.2,1.4],['bp',1,1.8,3.2],['cr',1,2,3.1],...down('bp',4.4)],[['crush',84,34,140,84,2.6,4.6],['flat against the wall',110,232,186,126,4.6]],5.4],
+['Stent the branch with <b>2 to 3 mm</b> protruding into the main vessel. Less than that can miss the ostium.',[195,120,1.35],[['bx',1,.2,2],['bb',1,2.3,3.4],['b',1,2.3,3.4],['pb',2,2.3,3.4],...down('bb',4.4)],[['2 to 3 mm out',90,34,192,96,3.4]],5],
+['Pull the stent balloon back a little and inflate higher. Take an angiogram and treat any distal problem now, while access is still easy.',O,[['bf',1,.4,1.5],['fl',.6,.6,1.5],...down('bf',2.6)],[['flare',100,226,204,130,1.2]],3.4],
+['Remove the branch balloon and wire. Inflate the main balloon to <b>crush</b> the protruding segment against the wall.',[190,112,1.5],[['wb',0,.2,1.4],['bp',1,1.8,3.2],['cr',1,2,3.1],...down('bp',4.4)],[['crush',84,34,140,84,2.6,4.6],['flat against the wall',110,232,186,126,4.6]],5.4],
 ['Rewire the branch through a <b>proximal</b> cell of the crushed stent, not the distal one.',O,[['wp',1,.4,2.6]],[['proximal cell',90,226,197,121,1.6]],3.2],
-['<b>First kiss.</b> Each balloon high on its own, then together. This clears the opening.',[196,116,1.35],[...kiss(.2),['op',1,.4,1.2]],[['first kiss',80,34,150,100,4.8,6.5]],7.4],
-['Take out the branch wire. Stent the main vessel, 1:1 to the distal vessel.',W,[['wp',0,0,1],...put(1)],[['main stent',300,38,276,80,4]],6],
+['<b>First kiss.</b> Each balloon high on its own, then together. This clears the ostium.',[196,116,1.35],[...kiss(.2),['op',1,.4,1.2]],[['first kiss',80,34,150,100,4.8,6.5]],7.4],
+['Remove the branch wire. Stent the main vessel, 1:1 to the distal vessel.',W,[['wp',0,0,1],...put(1)],[['main stent',300,38,276,80,4]],6],
 ['<b>POT.</b> This also keeps your next wire from slipping behind the stent.',N,[...pot(.3),['pt',1,.5,1.3],['ho',.35,.5,1.3]],[['POT',70,36,130,84,.9,3]],3.4],
 ['Rewire the branch through both stents. Again, stay out of the far distal cell.',O,[['wp',1,.4,2.6]],[['through both',90,226,197,122,1.6]],3.2],
 ['<b>Second kiss.</b>',[196,116,1.35],[...kiss(.2),['ho',1,.4,1.2]],[['second kiss',80,34,150,100,4.8,6.5]],7.4],
 ['Final POT, then look with IVUS or OCT.',N,pot(.3),[['final POT',80,36,130,84,.9,3]],3.4],
-['Three layers where it was crushed, and both openings clear.',O,[['wp',0,.2,1.2],['wm',0,.4,1.6]],[['three layers',84,226,176,127,1.2],['clear opening',282,226,210,126,1.6]],3]]}};
+['Three layers where it was crushed, and both ostia clear.',O,[['wp',0,.2,1.2],['wm',0,.4,1.6]],[['three layers',84,226,176,127,1.2],['clear opening',282,226,210,126,1.6]],3]]}};
 window.bifur=(box,n)=>{const d=BF[n];d.z={...Z,...d.z};d.scene=scene;run(box,d,'Animated drawing of the '+n+' technique')}}

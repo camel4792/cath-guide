@@ -38,10 +38,10 @@ sap:{z:{wr:0,d:-90,b:0,dp:0,pace:0,bp:1,out:0},scene(g,d,s,cam,dt){view(g,cam);g
  k:[
  ['A stiff wire crosses the tight valve and curls in the left ventricle. The leaflets are thick with calcium and barely open.',[180,140,1.1],[['wr',1,.3,2.4]],[['calcified leaflet',62,176,154,154,.6],['wire curled in the LV',292,238,212,228,2.6]],4.8],
  ['Bring the crimped valve across on its balloon. Line it up with the ring, using the angle where all three cusps sit level.',[180,140,1.25],[['d',AN-15,.3,3]],[['crimped valve',290,164,192,158,2.8]],4.8],
- ['Rapid pace until systolic is 50 or less, so the heart stops pushing against the balloon.',[180,150,1.35],[['pace',1,.4,.5],['bp',.08,.4,1.6]],[['pressure falls',94,150,64,196,1.6]],4],
+ ['Rapid pace until systolic is 50 or less, so the heart does not eject against the balloon.',[180,150,1.35],[['pace',1,.4,.5],['bp',.08,.4,1.6]],[['pressure falls',94,150,64,196,1.6]],4],
  ['Inflate slowly. The frame opens and pins the old leaflets against the wall.',[180,150,1.45],[['b',1,.5,3.4],['dp',1,.9,3.4]],[['balloon up',290,80,196,132,1.6],['old leaflet pinned',66,112,140,146,3.2]],5],
  ['Balloon down, then stop pacing.',[180,150,1.45],[['b',0,.3,1.6],['pace',0,2,2.1],['bp',1,2,3.4]],[['new leaflets working',286,60,192,148,3]],4.6],
- ['Take the delivery system out. Check for leak around the frame, both coronaries, the rhythm, a new effusion and the access site.',[180,138,1.15],[['out',1,1.4,1.5],['d',-90,.1,1.5],['wr',0,1.8,3.4]],[['coronary still open',290,72,244,130,2.4],['no leak here',62,176,150,172,3.6]],6]]},
+ ['Remove the delivery system. Check for leak around the frame, both coronaries, the rhythm, a new effusion and the access site.',[180,138,1.15],[['out',1,1.4,1.5],['d',-90,.1,1.5],['wr',0,1.8,3.4]],[['coronary still open',290,72,244,130,2.4],['no leak here',62,176,150,172,3.6]],6]]},
 evo:{z:{wr:1,sh:-120,ed:204,out:0,pace:0,bp:1,hk:1},scene(g,d,s,cam,dt){view(g,cam);g.drawImage(rootBg(),-40,-30,WD+80,HT+60);const u=ph(s.T),full=s.ed<70,q=rootFlow(g,s,1,s.ed<120?24:6);const ya=AN+7,yb=76,frac=cl((190-s.ed)/70);native(g,q,ez(frac));
   // the frame: wide at both ends with a waist, opening from the bottom as the sheath draws back
   const prof=y=>{const v=(ya-y)/(ya-yb);return v<.34?mix(31,24.5,ez(v/.34)):mix(24.5,36,ez((v-.34)/.66))},r=y=>mix(7.5,prof(y),ez(cl((y-s.ed)/34)));
@@ -51,9 +51,9 @@ evo:{z:{wr:1,sh:-120,ed:204,out:0,pace:0,bp:1,hk:1},scene(g,d,s,cam,dt){view(g,c
  ['Use the cusp overlap view. Bring the valve across in its sheath, over the stiff wire.',[180,140,1.15],[['sh',AN+7,.3,2.8]],[['valve inside its sheath',296,120,190,126,2.6]],4.6],
  ['Aim about 3 mm below the noncoronary cusp. Draw the sheath back slowly, and the bottom of the frame flares open first.',[180,150,1.4],[['ed',138,.6,3.6]],[['about 3 mm below the ring',292,214,212,180,2.8]],5.2],
  ['Keep going. The pressure dips as the frame crosses the valve, then comes back once the new leaflets start to work.',[180,142,1.3],[['bp',.4,.2,1],['ed',98,.4,2.8],['bp',.9,2.2,3.4]],[['new leaflets',296,132,190,140,2.8]],4.8],
- ['Stop and check before you let go. Under 1 mm or over 5 mm deep: draw it back into the sheath and try again.',[180,142,1.3],[['ed',150,1,2.2],['ed',98,3,4.4]],[['back into the sheath',290,84,194,120,1.6,3],['happy with the depth',292,214,212,180,4.4]],6.2],
+ ['Stop and check before release. Under 1 mm or over 5 mm deep: recapture it and reposition.',[180,142,1.3],[['ed',150,1,2.2],['ed',98,3,4.4]],[['back into the sheath',290,84,194,120,1.6,3],['happy with the depth',292,214,212,180,4.4]],6.2],
  ['Release the top. The frame sits on the ring below and leans on the aorta above.',[180,130,1.15],[['ed',40,.4,2]],[['top opens in the aorta',300,60,216,84,1.8]],4],
- ['Center the nose cone and take it out gently. Check for leak, both coronaries, the rhythm, a new effusion and the access site.',[180,132,1.08],[['out',1,1.2,1.3],['wr',0,1.6,3.2]],[['coronary, behind the frame',280,62,248,130,2.4]],5.8]]}};
+ ['Center the nose cone and withdraw it gently. Check for leak, both coronaries, the rhythm, a new effusion and the access site.',[180,132,1.08],[['out',1,1.2,1.3],['wr',0,1.6,3.2]],[['coronary, behind the frame',280,62,248,130,2.4]],5.8]]}};
 
 // ---- the atrial septum. Right atrium (blue) on the left, left atrium (red) on the right, feet at the bottom
 const SX=190,RAp=new Path2D('M62 -40V40C40 56 26 90 28 132C30 172 44 196 62 210V300H118V214C140 206 168 200 183 190V178L187 168V96L183 86V58C160 44 134 42 118 38V-40Z'),LAp=new Path2D('M197 190C236 214 300 210 322 176C330 162 332 148 332 136C346 134 370 138 420 144V108C372 100 348 100 330 104C326 90 316 78 304 70C318 56 344 40 420 20V-14C336 6 296 32 280 52C250 40 216 44 197 58V86L193 96V168L197 178Z');
@@ -82,8 +82,8 @@ const TS={z:{wi:0,sh:0,sy:-10,t:0,n:0,cr:0,ad:0,ho:0,pv:0,bl:0,nd:1},scene(g,d,s
  ['Follow with the sheath and dilator. The needle stays just inside the tip.',[150,110,1.02],[['sh',1,.2,2.2]],[['sheath and dilator',210,30,102,20,2]],3.8],
  ['Arrow at 5 to 6 o’clock. Pull down slowly until it drops into the fossa, the thin middle of the septum.',[160,120,1.1],[['wi',.4,0,.3],['sy',140,.4,3.4]],[['fossa',286,120,196,132,2.8]],5],
  ['Push gently and it tents. Use echo here: bicaval for high or low, short axis for front or back, four chamber for height above the valve.',[186,134,1.6],[['t',1,.4,2.4]],[['tenting',292,206,218,142,1.8]],5.2],
- ['Advance the needle slowly. The tent lets go when you’re through.',[190,136,1.7],[['n',1,.4,1.4],['ho',3,1.5,1.7],['t',.1,1.5,2]],[['needle in the left atrium',282,204,216,142,2]],4],
- ['Prove it’s the left atrium before the dilator goes: left atrial pressure, red blood, or contrast or bubbles on echo.',[180,138,1.5],[['bl',1,.3,1.2]],[['red blood back',90,212,160,146,1.2]],4.6],
+ ['Advance the needle slowly. The tenting releases once you are across.',[190,136,1.7],[['n',1,.4,1.4],['ho',3,1.5,1.7],['t',.1,1.5,2]],[['needle in the left atrium',282,204,216,142,2]],4],
+ ['Confirm the left atrium before the dilator goes: left atrial pressure, red blood, or contrast or bubbles on echo.',[180,138,1.5],[['bl',1,.3,1.2]],[['red blood back',90,212,160,146,1.2]],4.6],
  ['Then bring the dilator and sheath in 1 to 2 cm, and take the needle out.',[190,134,1.4],[['bl',0,0,.4],['ho',7,.4,1.4],['t',0,.4,1.4],['ad',1,.4,2],['n',0,2.2,3]],[['sheath across',286,206,226,146,2]],4.2],
  ['Wire to the left upper pulmonary vein, not the appendage. Full heparin, for an ACT of 250 to 300.',[210,110,1.1],[['pv',1,.4,2.8]],[['left upper pulmonary vein',250,20,326,40,2.4]],5.2]]};
 // PFO: two flaps that overlap but don't seal
@@ -95,18 +95,18 @@ const closer=asd=>({scene(g,d,s,cam,dt){view(g,cam);atria(g,s,SEP.pfo);const yc=
   if(s.cb>.01){const e=px-gap-8;pipe(g,[[92,300],[92,Y+90],[96,Y+44],[122,Y+(s.rl>.5?18:16)],[mix(e,140,s.rl),Y+1+s.rl*8],[mix(e+2,150,s.rl),Y+s.rl*4]],2.6,STEEL)}
   if(s.sh>.01&&s.shx<.98){const e=mix(X+40,X-34,s.shx);pipe(g,[[92,300],[92,Y+90],[96,Y+44],[124,Y+17],[e-14,Y+(asd?0:1)],[e,Y]].map((p,i)=>i<4?p:[mix(130+i,p[0],s.sh),p[1]]),asd?12:10,TEAL)}
   edge(g)},z:{wi:0,sh:0,shx:0,l:0,r:0,pl:0,sq:0,lk:1,op:1,cb:0,rl:0},k:asd?[
- ['A hole in the thin middle of the septum. Blood pours from left to right, and the right side has to carry the extra.',[190,132,1.25],[],[['left atrium',296,196,262,160,.3],['the hole',84,84,186,124,.6]],4.4],
+ ['A defect in the thin central septum. Blood shunts from left to right, and the right heart carries the extra volume.',[190,132,1.25],[],[['left atrium',296,196,262,160,.3],['the hole',84,84,186,124,.6]],4.4],
  ['Wire through the hole into the left upper pulmonary vein, then the sheath over it.',[190,130,1.1],[['wi',1,.3,2],['sh',1,1.8,3.4]],[['sheath',290,204,224,136,3]],4.8],
  ['Open the left disc in the left atrium.',[196,132,1.35],[['wi',0,.1,.8],['cb',1,.9,1],['l',1,1,2.6]],[['left disc',300,196,236,150,2.2]],4],
  ['Pull back until the left disc lies flat on the septum. The waist sits in the hole.',[190,132,1.5],[['shx',.55,.4,2.2],['pl',1,.4,2.2],['lk',.3,1.8,2.6]],[['left disc on the septum',282,206,200,152,2.2]],4.2],
  ['Draw the sheath back and the right disc opens. The septum is now held between them.',[188,132,1.5],[['shx',1,.2,1.4],['r',1,.8,2.2],['lk',0,1.8,2.6]],[['right disc',84,84,178,112,2]],4],
- ['Check every rim, the valves and the veins on echo, with the cable still on. Then unscrew and let go.',[188,132,1.3],[['rl',1,2,3.6],['cb',0,3.6,4]],[['cable off',76,206,142,146,3]],5.4]]:[
- ['A flap that never sealed. When right-sided pressure rises, as with a cough, it opens and lets blood, or a clot, across.',[190,130,1.35],[['op',.3,1.2,2],['op',1.1,2.4,3.2]],[['flap',290,92,206,116,.5],['right to left',80,206,176,152,1]],5],
+ ['Check every rim, the valves and the veins on echo, with the cable still on. Then unscrew the cable and release.',[188,132,1.3],[['rl',1,2,3.6],['cb',0,3.6,4]],[['cable off',76,206,142,146,3]],5.4]]:[
+ ['A flap that never fused. When right-sided pressure rises, as with a cough, it opens and lets blood, or a clot, across.',[190,130,1.35],[['op',.3,1.2,2],['op',1.1,2.4,3.2]],[['flap',290,92,206,116,.5],['right to left',80,206,176,152,1]],5],
  ['Wire through the gap into the left upper pulmonary vein, then the sheath over it.',[190,126,1.12],[['wi',1,.3,2],['sh',1,1.8,3.4]],[['sheath',290,204,224,130,3]],4.8],
  ['Open the left disc in the left atrium.',[196,128,1.4],[['wi',0,.1,.8],['cb',1,.9,1],['l',1,1,2.6]],[['left disc',300,192,236,146,2.2]],4],
  ['Pull back until it lies flat against the septum.',[190,128,1.55],[['shx',.55,.4,2.2],['pl',1,.4,2.2],['sq',.6,1.4,2.4]],[['flat on the septum',286,204,206,152,2]],3.8],
  ['Draw the sheath back and the right disc opens. The two flaps are pressed together.',[188,128,1.55],[['shx',1,.2,1.4],['r',1,.8,2.2],['sq',1,1.6,2.4],['lk',0,1.6,2.4]],[['right disc',84,84,178,108,2]],4],
- ['Check on echo with the cable still on: a disc on each side, with the septum between them. Then unscrew and let go.',[188,128,1.3],[['rl',1,2,3.6],['cb',0,3.6,4]],[['cable off',76,206,142,142,3]],5.4]]});
+ ['Check on echo with the cable still on: a disc on each side, with the septum between them. Then unscrew the cable and release.',[188,128,1.3],[['rl',1,2,3.6],['cb',0,3.6,4]],[['cable off',76,206,142,142,3]],5.4]]});
 
 // ---- the mitral valve, seen like the echo view through the outflow tract. Left atrium above, ventricle below
 const ML=[118,132],MR=[246,132],LAm=new Path2D('M118 132C96 120 70 98 66 66C62 34 80 4 118 -40H262C296 0 304 30 296 66C290 98 268 120 246 132Z'),LVm=new Path2D('M118 132C92 150 78 200 84 300H300C304 206 284 152 246 132Z');
@@ -127,13 +127,13 @@ const TE={z:{gx:0,cy:-60,cx:180,ar:0,gr:0,ca:0,mr:1,rl:0,ad:0},scene(g,d,s,cam,d
     const ga=mix(.06,Math.max(.02,a-.17),s.gr);g.save();g.rotate(e*ga);g.beginPath();g.moveTo(e*1.4,-4);g.lineTo(e*1.4,-22);g.lineWidth=2.4;g.strokeStyle='#ffd166';g.stroke();g.restore()}g.beginPath();g.arc(0,0,5,0,TAU);g.fillStyle='#c4ccd3';g.fill();g.strokeStyle='#2c3339';g.stroke();g.restore()}
   edge(g)},
  k:[
- ['The back leaflet has lost its cord and flips up into the left atrium. Every beat, blood jets backward.',[182,124,1.12],[],[['flail leaflet',296,66,206,112,.6],['leak',104,22,166,66,1],['ventricle',182,246,182,206,.4]],5],
+ ['A ruptured chord leaves the posterior leaflet flail, and it prolapses into the left atrium. Blood regurgitates with every beat.',[182,124,1.12],[],[['flail leaflet',296,66,206,112,.6],['leak',104,22,166,66,1],['ventricle',182,246,182,206,.4]],5],
  ['The guide crosses the septum high and back, 4 to 4.5 cm above the valve. Steer the clip down, clear of the appendage.',[170,104,1.05],[['gx',1,.3,1.8],['cy',84,1.8,3.6]],[['guide',52,96,60,58,1.6],['clip',262,40,186,76,3.2]],5.4],
  ['Open the arms and line them up square to the closure line on the 3D view.',[180,112,1.35],[['ar',1,.5,2]],[['arms',290,66,202,72,1.8]],4],
  ['Cross into the ventricle with the arms open.',[182,140,1.25],[['cy',206,.4,2.6]],[['below the leaflets',292,218,200,200,2.4]],4],
  ['Pull back until both leaflets rest on the arms, then drop the grippers.',[184,142,1.55],[['cy',176,.4,2],['ca',1,1.4,2.4],['gr',1,2.4,3]],[['gripper',292,140,196,160,2.8]],4.4],
- ['Close the clip, and prove both leaflets are in before you let go.',[184,136,1.45],[['ar',.06,.4,2.2],['cy',166,.4,2.2],['mr',.08,.8,2.2]],[['leaflets held together',292,196,192,156,2]],4.8],
- ['Recheck the leak, pulmonary vein flow, left atrial pressure, gradient and valve area. If it’s good, release. The valve now opens on both sides of the clip.',[182,126,1.12],[['rl',1,2.2,3.8],['gx',0,3.6,5]],[['blood passes on both sides',286,222,212,184,3.6]],7]]};
+ ['Close the clip, and confirm insertion of both leaflets before release.',[184,136,1.45],[['ar',.06,.4,2.2],['cy',166,.4,2.2],['mr',.08,.8,2.2]],[['leaflets held together',292,196,192,156,2]],4.8],
+ ['Recheck the leak, pulmonary vein flow, left atrial pressure, gradient and valve area. If satisfactory, release. The valve now opens on both sides of the clip.',[182,126,1.12],[['rl',1,2.2,3.8],['gx',0,3.6,5]],[['blood passes on both sides',286,222,212,184,3.6]],7]]};
 
 // ---- the left atrial appendage
 const LAA=new Path2D('M-50 -40H150C190 0 196 40 196 78C200 88 214 90 232 86C262 78 292 62 318 72C334 80 326 98 308 104C330 108 346 126 332 142C320 154 302 146 290 140C296 158 284 172 264 168C240 164 214 160 198 166C196 210 176 260 140 300H-50Z');
@@ -151,25 +151,25 @@ const WT={z:{sh:0,pt:0,ex:0,ctr:0,dv:0,op:0,tug:0,rl:0,shx:0,gw:0},scene(g,d,s,c
   if(s.sh>.01&&s.shx<.98){const e=mix(mix(-40,270,s.sh),mix(270,150,s.ex),cl(s.dv*2))-s.shx*200;pipe(g,[[-60,176],[Math.min(20,e-60),166],[Math.min(100,e-30),146],[e-20,mix(134,125,cl(e/200))],[e,mix(130,124,cl(e/200))]],13,TEAL)}
   edge(g)},
  k:[
- ['Cross the septum low and back, which lines you up with the appendage. ACT at least 200 to 300. No clot in there before you start.',[190,124,1.02],[],[['left atrium',80,60,90,110,.3],['appendage',286,212,270,150,.5]],5],
- ['Go into the appendage over a pigtail, which is blunt and gentle on its thin wall. Then bring the sheath in.',[220,124,1.25],[['pt',1,.4,2],['sh',1,2,3.8]],[['pigtail',300,52,286,100,1.8],['sheath',110,206,176,134,3.4]],5.2],
- ['A puff of contrast shows its shape. Measure the widest opening at 0, 45, 90 and 135 degrees on TEE.',[232,122,1.4],[['ctr',1,.4,1.4],['ctr',0,3,4]],[['widest opening',94,72,198,96,.8]],4.6],
+ ['Cross the septum low and back, which lines you up with the appendage. ACT at least 200 to 300. Exclude thrombus before you start.',[190,124,1.02],[],[['left atrium',80,60,90,110,.3],['appendage',286,212,270,150,.5]],5],
+ ['Go into the appendage over a pigtail, which is atraumatic to its thin wall. Then bring the sheath in.',[220,124,1.25],[['pt',1,.4,2],['sh',1,2,3.8]],[['pigtail',300,52,286,100,1.8],['sheath',110,206,176,134,3.4]],5.2],
+ ['A small contrast injection shows its shape. Measure the widest opening at 0, 45, 90 and 135 degrees on TEE.',[232,122,1.4],[['ctr',1,.4,1.4],['ctr',0,3,4]],[['widest opening',94,72,198,96,.8]],4.6],
  ['Pigtail out, device in. Draw the sheath back and the far end opens into a ball.',[232,124,1.45],[['pt',0,.1,.8],['dv',1,.9,1],['ex',.42,1.2,2.8],['op',.42,1.2,2.8]],[['ball',300,56,254,106,2.4]],4.6],
- ['Keep unsheathing, holding the device still. It opens to fill the mouth of the appendage.',[222,124,1.4],[['ex',1,.3,2.4],['op',1,.3,2.6]],[['widest part at the opening',96,60,204,92,2.4]],4.4],
+ ['Keep unsheathing, holding the device still. It opens to fill the ostium of the appendage.',[222,124,1.4],[['ex',1,.3,2.4],['op',1,.3,2.6]],[['widest part at the opening',96,60,204,92,2.4]],4.4],
  ['PASS before you release. Position: at or just past the opening. Anchor: tug gently, and both move together.',[216,124,1.4],[['tug',1,1.4,1.8],['tug',0,3.6,4]],[['gentle tug',82,190,150,136,1.6,4]],5.2],
  ['Size: compressed 10 to 30%. Seal: every lobe covered, with no leak over 5 mm.',[232,124,1.4],[],[['lobe covered',300,206,286,150,.6]],4.4],
- ['Then unscrew and let go. Over the next weeks, tissue grows across the face.',[206,124,1.2],[['rl',1,.4,1.8],['shx',1,.6,2],['gw',1,2.8,5]],[['tissue covers it',94,70,200,110,4]],6.4]]};
+ ['Then unscrew the cable and release. Over the next weeks, tissue grows across the face.',[206,124,1.2],[['rl',1,.4,1.8],['shx',1,.6,2],['gw',1,2.8,5]],[['tissue covers it',94,70,200,110,4]],6.4]]};
 
 // ---- PE thrombectomy, inside the beating heart from heartcut.js
 const PEv=()=>{const H=window.HEARTCUT;if(!H)return null;const C=H.path([[212,114],[186,109],[150,108],[96,112],[52,121]]);return{z:{w:0,c:0,as:0,cl:1,dl:0},scene(g,d,s,cam,dt){g.fillStyle='#0c0e10';g.fillRect(0,0,WD,HT);view(g,cam);H.scene(g,{p:mix(.55,1,1-s.cl),ch:[['RA',112,212],['RV',190,282]],d(g){const a=C.L*.36,b=mix(a,C.L*.98,s.cl);if(s.cl>.02){const w=q=>7.6*Math.min(1,(b-q)/16+.25);g.save();g.lineCap='round';for(const [k,c] of [[17,'#30070c'],[13.5,'#6b1520'],[6,'#8c2530']]){H.trace(g,C,a,b);g.lineWidth=k;g.strokeStyle=c;g.stroke()}const r=rnd(5);for(let i=0;i<30;i++){const q=mix(a,b,r()),[x,y]=H.at(C,q);g.beginPath();g.arc(x+(r()-.5)*8,y+(r()-.5)*10,1+r()*1.6,0,TAU);g.fillStyle=r()>.5?'rgba(170,60,66,.75)':'rgba(35,5,9,.8)';g.fill()}g.restore()}
    const P=H.V.pe;if(s.w>.01)H.tube(g,H.path([...P.filter((_,i)=>i%6==0),[120,110],[84,115],[52,122]]),2.4,'steel',0,s.w);if(s.c>.01){H.tube(g,P,12,'steel',0,s.c);if(s.dl>.02){const [x,y,t]=H.at(P,s.c*P.L);tip(g,x,y,t,16*s.dl,5,'#7fb0d8')}
     if(s.as>.02)for(let i=0;i<16;i++){const q=(s.T*1.1+i/16)%1,[x,y]=H.at(P,mix(P.L,P.L*.45,q)),r=rnd(i+2);g.save();g.globalAlpha=s.as*Math.min(1,q*6);if(i%2){g.beginPath();g.ellipse(x,y,4.6,3,i,0,TAU);g.fillStyle='#6b1520';g.fill();g.strokeStyle='#2c060a';g.lineWidth=.8;g.stroke()}else H.cell(g,x,y,0,'blue',1);g.restore()}}}},{T:s.T,u:s.T/1.05%1,bare:1},dt);edge(g)},
  k:[['A clot fills the right pulmonary artery. The right ventricle strains against it.',[176,190,.92],[],[['clot',62,40,92,113,.5]],4.2],
- ['Cross the tricuspid valve with an inflated balloon catheter, so nothing big goes through the cords. Then park a stiff wire in a large lower-lobe branch.',[170,190,.95],[['w',1,.5,3.6]],[['wire past the clot',92,28,58,120,3.4]],6],
+ ['Cross the tricuspid valve with an inflated balloon catheter, so nothing large passes between the chordae. Then position a stiff wire in a large lower-lobe branch.',[170,190,.95],[['w',1,.5,3.6]],[['wire past the clot',92,28,58,120,3.4]],6],
  ['Upsize to a 24F sheath and bring the large catheter up over the wire.',[176,170,1.05],[['dl',1,0,.1],['c',1,.4,3.4]],[['catheter',300,60,224,118,2.8]],5],
  ['Stop at the clot, close to it but not past it. Take the inner dilator out and confirm with a small injection.',[160,130,1.6],[['dl',0,.6,1.8]],[['close to the clot',92,56,158,107,1.6]],4.6],
- ['Pull hard with the large syringe. The clot comes back down the catheter. Return the blood through the filter.',[160,130,1.6],[['as',1,.5,.8],['cl',0,.8,3.4],['as',0,3.6,4.2]],[['clot coming out',290,60,204,114,1.4,3.8]],5.4],
- ['Stop when the pressures, oxygen and flow are better. Clearing every branch isn’t the goal. Close with a stitch or preclose.',[172,190,.95],[['c',0,.6,2.6],['w',0,2,3.4]],[['flow is back',72,36,96,112,1.6]],6]]}};
+ ['Aspirate forcefully with the large syringe. The clot comes back down the catheter. Return the blood through the filter.',[160,130,1.6],[['as',1,.5,.8],['cl',0,.8,3.4],['as',0,3.6,4.2]],[['clot coming out',290,60,204,114,1.4,3.8]],5.4],
+ ['Stop when the pressures, oxygen and flow are better. Complete clearance of every branch is not the goal. Close with a stitch or preclose.',[172,190,.95],[['c',0,.6,2.6],['w',0,2,3.4]],[['flow is back',72,36,96,112,1.6]],6]]}};
 const ST={sapien:TAVR.sap,evolut:TAVR.evo,transseptal:TS,teer:TE,laao:WT,pfo:{...closer(false)},asd:{...closer(true)}},N={sapien:'a balloon-expandable aortic valve going in',evolut:'a self-expanding aortic valve going in',transseptal:'a transseptal puncture',teer:'a mitral clip',laao:'a left atrial appendage device',pfo:'PFO closure',asd:'ASD closure',pe:'large-bore PE thrombectomy'};
 window.STRUCT={names:Object.keys(N),play:(box,k)=>{const d=k=='pe'?PEv():ST[k];if(d)run(box,d,'Animated drawing of '+N[k])}};
 // each box plays by itself once it's on a page that's showing

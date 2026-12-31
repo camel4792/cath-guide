@@ -92,3 +92,5 @@ Reporting (`report.js`, pages `rpt` and `rco`): builds a cath report to copy or 
 Consent (`consent.js`, page `cons`): `P` holds each procedure's script, risks (`R`: words, percent, who it came from), alternatives and sources. The "in 100" wording is worked out from the percent. Change a number and its source together.
 
 `docs`: the install picture for friends is not in the repository.
+
+Key trials (`trials.js`, page `trl`; Andrew asked, 2026-12-30, with Wiki Journal Club in mind): `T` holds each trial, `G` the topics. Every number was read from the paper's abstract on PubMed. Add a trial only after reading its abstract, write it in our own words, and don't copy Wiki Journal Club. `W` lists the ones it covers. Each trial also makes a quiz question, whose key is the question text, so changing patients, comparison, name or year resets progress on it.

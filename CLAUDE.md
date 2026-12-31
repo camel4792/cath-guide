@@ -47,10 +47,12 @@ Root view in the 3D heart (`root`): the model's real aortic root cut open, with 
 
 Bifurcation animations are in `bifur.js` (`BF`, about 14 units to a mm; the old `P` parts and `player` are gone). Stents are real strut rings wrapped on a tube (`struts`), silver for the main vessel and gold for the branch, so they open, crush and part around a balloon. Steps use `run` from `closure.js`. Check a changed step against the sources on that page.
 
-IVUS and OCT pictures are in `imaging.js` (`OCT`, `IV`). They're drawn, never real scans; Andrew asked for close to real but still a drawing, with one OCT picture per type. Each is made the way the real one forms: brightness `b` and weakening `u` per tissue, so shadows come out by themselves. The words under a picture must match what it shows. Tapping one enlarges it and shows its labels.
+IVUS and OCT pictures are in `scans.js` (`OCT`, `IV`). They're drawn, never real scans; Andrew asked for close to real but still a drawing, with one OCT picture per type. Each is made the way the real one forms: brightness `b` and weakening `u` per tissue, so shadows come out by themselves. The words under a picture must match what it shows. Tapping one enlarges it and shows its labels.
 
 The leg anatomy picture is in `leg.js`, drawn like an angiogram (Andrew asked for this): `LEGF.M` holds the named vessels, which `more.js` also uses for tapping, with labels in `LB`. It has bones or subtracted, and an inject button.
 
 All of these files are on both copies; publish the changed ones to the artifact.
 
 Saved copies can be out of step: after an update a device may run a new file beside an older saved one (this broke the stent animations on 2026-12-30: blank red box). So a script must not need something newly added to another existing script. Keep it self-contained, or give the changed file a new name. Test by serving the previous version of each other file.
+
+Picture quizzes are in `quizpix.js` (`CGQ`): reading OCT and IVUS, sizing, which view, which vessel, which view next, and leg vessels. Andrew wants as many realistic pictures as possible. Sizing answers must follow the rules on the IVUS and OCT pages, and each frame is drawn to the size written on it. Angiogram stills are in `quiz/` (L or R, then the view), made from the 3D heart in fluoro; arrow places are in % of the picture, so remake both together. A question's progress key is its last part in `add`; never change it.

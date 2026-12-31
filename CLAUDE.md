@@ -80,3 +80,5 @@ Wording (Andrew asked, 2026-12-30): approachable but clinical, and the same acro
 Audit on 2026-12-30: every page was read through and the higher-risk facts were checked against a second source, now listed on the pages. Not every number on every page has a second source.
 
 Balloon pump tracings: Andrew doubted the first set and was right. The dip before the assisted beat must be a sharp V (a flat or U-shaped one means early deflation). They follow the JSCAI review, LITFL and the Vanderbilt timing sheet; the teal bar shows when the balloon is inflated.
+
+Access and closure is two tabs (Andrew asked, 2026-12-30): `acc` for getting in, `clo` for hemostasis (radial band, manual pressure) and the closure devices.

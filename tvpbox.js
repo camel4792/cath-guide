@@ -58,6 +58,8 @@ const step=i=>{gi=i;const x=GD[gd][1][i];if(i==0||x[2]){st.heart=x[2]||st.heart}
 const near2=()=>{const w=d.querySelector('.pbx'),nv=$('nav').getBoundingClientRect(),t=Math.max(0,nv.bottom);scrollBy({top:w.getBoundingClientRect().top-t-8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 d.addEventListener('click',e=>{const x=e.target.closest('[data-pt],[data-pg],[data-ph],[data-gm]');if(!x)return;const q=x.dataset;
  if(q.pt){gd='';st.noise=0;st.sel=q.pt;info();if(x.tagName=='BUTTON')near2()}else if(q.pg){gd=q.pg;step(0);near2()}else if(q.ph){gd='';st.noise=0;st.heart=q.ph;info();sync()}else{const m=+q.gm;if(m)step(gi+m);else{gd='';st.noise=0;info()}$('pbi').querySelector('.rp')?.focus({preventScroll:true})}});
+// sliding a dial must not swipe to the other tab
+d.querySelectorAll('input[type=range]').forEach(e=>e.addEventListener('touchstart',x=>x.stopPropagation(),{passive:true}));
 d.addEventListener('input',e=>{const k=e.target.dataset?.k;if(!k)return;clearInterval(tm);const L=D[k].L;st[k]=L[k=='sen'?L.length-1-e.target.value:+e.target.value];sync()});
 // ---- the heart and the box, in seconds
 let T=0,ev=[],lastV=-1,lastQ=-9,nextP=.2,noiseT=.7,seen=-9;

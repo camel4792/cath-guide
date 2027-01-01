@@ -101,6 +101,8 @@ Procedure section on the RHC calculator (`PRA`, `PRX`, `S.pr`; Andrew asked, 202
 
 How to report (`howto.js`, page `rdef`, third tab of Reporting; Andrew asked, 2027-01-01): what lesion types, descriptors, restenosis patterns, and IVUS and OCT findings mean, each with an example sentence. Info buttons come from `IB` in `report.js`; "Back to the report" returns to the same spot. Targets and grades kept on other pages are linked, not repeated.
 
+What valve area and shunt calculators work out (`explain.js`, on `valve` and `shunt`; Andrew asked, 2027-01-01): a drawing, the steps with his own numbers once complete (a marked example until then), then pitfalls. Its math must match `valve()` and `shunt()`. The tracings are made so the drawn mean gradient and open time match the example (`EXPLAIN()` gives them).
+
 Report sections open and close (`S`, `op`, `openS`, `sumS`; Andrew asked, 2027-01-01): one open at a time, except the diagram. A closed one shows its choices and how many blanks are left. Next, a tapped *** and "Still needed" open what they lead to.
 
 Usual anatomy (`US`, `usual`, `PM`; Andrew asked, 2027-01-01): dominance, vessel sizes, origins, left main division, branch counts and the apex are filled in and teal until he chooses, so he changes only what's out of the ordinary. This is the one exception to never pre-filling a finding: disease, stenosis and flow are never assumed. Values follow the dominance and aren't stored. Color never reaches Epic, so copying says how many went in unchanged. The first tab is called Full report and holds everything (Andrew asked, 2027-01-01): technical details plus the coronary findings once any are entered (`corUsed`); imaged but not filled in shows one blank that leads to Coronaries.

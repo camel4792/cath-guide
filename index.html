@@ -198,13 +198,13 @@ header{position:sticky;top:0;z-index:5;padding-top:calc(var(--band) + 4px);paddi
 </div></main></div>
 <div id="valve" role="tabpanel" aria-labelledby="t_valve" hidden><main class="band eqp"><div class="in">
 <section><h2>Valve area</h2><div class="ch" id="vt" role="group" aria-label="Valve"><button type="button" data-v="a" aria-pressed="true">Aortic</button><button type="button" data-v="m" aria-pressed="false">Mitral</button></div><div class="pt" id="vf"></div><div class="b"><button type="button" id="vuse">Use right heart cath numbers</button><button type="button" id="vclr">Clear</button></div><p class="n" id="vmsg" role="status"></p><div class="res" id="vr"></div><p class="say" id="vs"></p>
-<details><summary>Formulas and pitfalls</summary><p><b>Gorlin, aortic:</b> CO ÷ (HR × SEP × 44.3 × √mean gradient)</p><p><b>Gorlin, mitral:</b> CO ÷ (HR × DFP × 37.7 × √mean gradient)</p><p><b>Hakki:</b> CO in L/min ÷ √mean gradient</p><p>CO is in mL/min in Gorlin. SEP is the time the aortic valve is open each beat, and DFP is the time the mitral valve is open. Hakki is less accurate below 60 or above 100 beats a minute.</p><p>Both underestimate area in low flow, and when there is regurgitation across the same valve. In atrial fibrillation, average about 10 beats. A wedge tracing lags the left atrium by 50 to 70 ms, so shift it before measuring a mitral gradient.</p></details></section>
-<p class="src">Sources: <a href="http://cardioland.org/Echo/Grossmans%206th/pdfs/chap10.pdf">Grossman, valve area</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11308807/">Measuring valve gradients</a>, <a href="https://www.acc.org/-/media/Non-Clinical/Files-PDFs-Excel-MS-Word-etc/Guidelines/2020/VHD-Guidelines-Made-Simple-Tool-gl-vhd.pdf">2020 ACC/AHA valve guideline tool</a>. Checked December 25, 2026.</p>
+</section>
+<p class="src">Sources: <a href="http://cardioland.org/Echo/Grossmans%206th/pdfs/chap10.pdf">Grossman, valve area</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11308807/">Measuring valve gradients</a>, <a href="https://www.acc.org/-/media/Non-Clinical/Files-PDFs-Excel-MS-Word-etc/Guidelines/2020/VHD-Guidelines-Made-Simple-Tool-gl-vhd.pdf">2020 ACC/AHA valve guideline tool</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9751012/">Which gradient is which</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/7471364/">Hakki 1981</a>. The tracings are drawn, not recorded. Checked January 1, 2027.</p>
 </div></main></div>
 <div id="shunt" role="tabpanel" aria-labelledby="t_shunt" hidden><main class="band eqp"><div class="in">
 <section><h2>Shunt (Qp/Qs)</h2><div class="pt" id="sf"></div><div class="b"><button type="button" id="sclr">Clear</button></div><div class="res" id="sr"></div><p class="say" id="ss"></p>
-<details><summary>Formulas and pitfalls</summary><p><b>Qp/Qs:</b> (SaO₂ − mixed venous) ÷ (pulmonary vein − PA)</p><p><b>Mixed venous:</b> (3 × SVC + IVC) ÷ 4. Use it instead of the PA sat, which is raised by the shunt.</p><p>If the pulmonary vein isn’t sampled, SaO₂ stands in for it. That is only fair when there is no right-to-left shunt. Draw sats on room air or low oxygen, close together in time.</p><p>With a left-to-right shunt, the Fick output in the right heart cath calculator uses the PA sat, so it overstates systemic output. PVR should use Qp, and SVR should use Qs.</p></details></section>
-<p class="src">Source: <a href="https://cardiovention.com/heart-failure/kp-068/">shunt quantification</a>. Checked December 25, 2026.</p>
+</section>
+<p class="src">Sources: <a href="https://cardiovention.com/heart-failure/kp-068/">shunt quantification</a>, <a href="https://jtd.amegroups.org/article/view/19475/html">ASD hemodynamics</a>. Checked January 1, 2027.</p>
 </div></main></div>
 <div id="drip" role="tabpanel" aria-labelledby="t_drip" hidden><main class="band eqp"><div class="in">
 <section><h2>Dose to pump rate</h2><p>Type what is on the bag label. Nothing is filled in for you, because bags differ between hospitals.</p><div class="pt" id="drf"></div><div class="res" id="drr"></div><p class="say" id="drs" role="status"></p><div class="b"><button type="button" id="drc">Clear</button></div><p class="n">Rate = dose per hour ÷ concentration. Check it against the pump’s drug library before you start.</p></section>
@@ -420,6 +420,7 @@ header{position:sticky;top:0;z-index:5;padding-top:calc(var(--band) + 4px);paddi
 <script src="leg.js"></script>
 <script src="more.js"></script>
 <script src="report.js"></script>
+<script src="explain.js"></script>
 <script src="howto.js"></script>
 <script src="consent.js"></script>
 <script src="tvpbox.js"></script>

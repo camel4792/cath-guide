@@ -311,7 +311,7 @@ RC=[
 ['sm','Smoking cessation','Smoking cessation counseling and treatment.',()=>0,0],
 ['cb','Cardiac rehab','Referral to a cardiac rehabilitation program.',x=>x.pci||x.acs,1],
 ['ap','Access site care','Post-catheterization care and access site management per protocol.',()=>1,1],
-['fu','Follow-up','Follow-up in {fc|Clinic|general cardiology;interventional cardiology;heart failure;structural heart;pulmonary hypertension;electrophysiology|cardiology} clinic< at {fs|Clinic location|University Medical Center}>< in {ft|Follow-up time|1 week;2 weeks;4 weeks;3 months}>.',()=>1,1]],
+['fu','Follow-up','Follow-up in {fc|Type of clinic|general cardiology;interventional cardiology;heart failure;structural heart;pulmonary hypertension;electrophysiology;vascular|cardiology} clinic< in {ft|Follow-up time|1 week;2 weeks;4 weeks;6 weeks;3 months;6 months}>.',()=>1,1]],
 rcOn=id=>!!st.o['rc.'+id],rcT=r=>typeof r[2]=='function'?r[2](RCX()):r[2],
 recS=()=>{const X=RCX(),a=RC.filter(r=>r[3](X)),b=RC.filter(r=>!r[3](X)),ch=(l,L)=>`<div class="ch" role="group" aria-label="${l}">${L.map(r=>`<button type="button" data-ro="rc.${r[0]}" data-d="0" aria-pressed="${rcOn(r[0])}">${r[1]}</button>`).join('')}</div>`,left=a.filter(r=>r[4]&&!rcOn(r[0])).length;
  recFresh.k=a.map(r=>r[0]).join();return S('Recommendations',`<h3>Suggested for this case</h3>${ch('Suggested recommendations',a)}${left?`<div class="b"><button type="button" id="rcall">Add the ${left} routine one${left>1?'s':''}</button></div>`:''}${RC.filter(r=>rcOn(r[0])).map(r=>(flds('rc',rcT(r))+(r[5]?`<p class="n">${r[5]}</p>`:''))).join('')}<h3>More</h3>${ch('More recommendations',b)}<p class="n">Suggestions follow the case. Only what you choose goes in the report.</p>`)},

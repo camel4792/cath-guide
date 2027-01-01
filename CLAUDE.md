@@ -115,4 +115,6 @@ Usual anatomy (`US`, `usual`, `PM`; Andrew asked, 2027-01-01): dominance, vessel
 
 Coronary diagram in the report (`CMV`, `mapSvg`, `csel`; Andrew asked, 2027-01-01): another way to fill in the same findings as the list (`st.md` 'm' or 'l'), so nothing is stored twice. Tap picks the nearest segment (`near`); a finding is only made when something is chosen. The svg must stay in place when it's redrawn, or a tap right after typing is lost.
 
+Medtronic 5392 (`epg.js`; Andrew's lab uses it, he asked 2027-01-01): a second box on the same page, shown first, with a choice at the top (remembered per device). It moves the sections both boxes share and hides the other box's. Dual-chamber model timed from the ventricle; the mode follows from outputs, sensitivities and tracking, never set directly. Steps, limits and start-up values come from the technical manual; the drawing is ours, not a copy of the product. Guide words (`GD`) must match what the model does.
+
 Pacing box (`tvpbox.js`, page `pbox`, tab after `pace`; Andrew asked, 2026-12-31): a working generic three-dial box, not a copy of a product. The ECG follows the settings by a small VVI model (threshold `MA`, R wave `MV`), so the guides (`GD`) only move dials and their words must match what the model then does. Facts come from the Medtronic 5348 manual and the sources on the page.

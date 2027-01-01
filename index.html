@@ -133,6 +133,7 @@ header{position:sticky;top:0;z-index:5;padding-top:calc(var(--band) + 4px);paddi
 <p>Schematic trace, scaled to the pressures you enter. Faint means not entered yet.</p></div></div>
 <main class="band"><div class="in cols"><form id="fm" autocomplete="off"></form>
 <div><section><h2>Calculated</h2><ul id="warn" role="status"></ul><dl id="out"></dl></section>
+<section><h2>Impression</h2><div id="impr" role="status"></div><div class="b"><button type="button" id="impc" hidden>Copy impression</button></div></section>
 <section><h2 id="rh">Report</h2><pre id="rep"></pre><div class="b"><button type="button" id="copy">Copy report</button><button type="button" id="save">Save study</button><button type="button" id="ex">Load example</button><button type="button" id="clr">Clear</button></div><p class="n" id="msg" role="status"></p>
 <p class="n">PVR and SVR use the Fick output. Assumed VO₂ can differ substantially from measured VO₂. Initials stay out of the copied report. Verify results before charting.</p></section>
 <section><h2>Saved studies</h2><ul id="list"></ul><p class="n">A study saves by itself once every number is in, and edits update that entry while the initials and most of the numbers stay the same. Press Clear before the next patient. Saved only on this device, in this browser or app. Anyone who can open it here can see them. Clearing website data or removing the app deletes them.</p></section>
@@ -397,7 +398,7 @@ header{position:sticky;top:0;z-index:5;padding-top:calc(var(--band) + 4px);paddi
 <div><dt>O₂ extraction</dt><dd>(SaO₂ − PA sat) ÷ SaO₂<small>about 25–30% normal, above 50% is critical</small></dd></div>
 <div><dt>A-V O₂ difference</dt><dd>1.36 × Hgb × (SaO₂ − PA sat)<small>mL/dL; about 4–5 normal</small></dd></div>
 </dl><p class="n">Sources: <a href="https://emcrit.org/ibcc/rhc/">IBCC right heart cath</a>, <a href="https://cdt.amegroups.org/article/view/101612/html">Hemodynamic indices in PH</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10944906">Advanced hemodynamics in HF</a>. Oxygen extraction ranges are standard teaching. Never act on one index alone.</p></section>
-<section class="in eq"><h2>Cutoffs behind the interpretation</h2><dl>
+<section class="in eq"><h2>Cutoffs behind the impression</h2><dl>
 <div><dt>Right-sided filling</dt><dd>RA above 8 is elevated<small>mmHg; below 0 is low</small></dd></div>
 <div><dt>Left-sided filling</dt><dd>PCWP above 15 is elevated<small>mmHg; below 4 is low</small></dd></div>
 <div><dt>Pulmonary hypertension</dt><dd>Mean PA above 20<small>mmHg</small></dd></div>
@@ -407,7 +408,7 @@ header{position:sticky;top:0;z-index:5;padding-top:calc(var(--band) + 4px);paddi
 <div><dt>Combined</dt><dd>PCWP above 15, PVR above 2</dd></div>
 <div><dt>Cardiac output</dt><dd>Below 4 is low, 4–8 normal, above 8 high<small>L/min</small></dd></div>
 <div><dt>Cardiac index</dt><dd>Below 2.3 is low, 2.3–2.7 borderline, up to 4.0 normal, above 4.0 high<small>L/min/m²</small></dd></div>
-</dl><p class="n">Values are rounded as shown in the report before a cutoff is applied. The interpretation is a draft for you to confirm.</p></section></main></div>
+</dl><p class="n">Values are rounded as shown in the report before a cutoff is applied. The impression is a draft for you to confirm.</p></section></main></div>
 <script src="heartcut.js"></script>
 <script src="closure.js"></script>
 <script src="trouble.js"></script>
@@ -493,7 +494,11 @@ function report(r){const v=r.v,p=(s,d)=>`${f(s)}/${f(d)}`;return[
 ...SUP.map(([k,t,o])=>`${t}: ${sline(k,o)}`),`HR: ${f(v.hr)} bpm`,!ok(v.sbp)&&!ok(v.dbp)&&ok(v.mapm)?`BP: MAP ${f(r.map)} mmHg`:`BP: ${p(v.sbp,v.dbp)} mmHg (MAP ${f(r.map)})`,`BSA: ${f(v.bsa,2)} m²`,`Hgb: ${f(v.hgb,1)} g/dL`,`SaO2: ${f(v.sao,1)}%`,`PA sat: ${f(v.pas,1)}%`,
 `RA: ${f(v.ra)} mmHg`,`RV: ${p(v.rvs,v.rvd)} mmHg`,`PA: ${p(v.pasy,v.pad)} mmHg (mean ${f(r.mpa)})`,`PCWP: ${f(v.pw)} mmHg`,
 `TPG: ${f(r.tpg)} mmHg`,`PVR: ${f(r.pvr,1)} WU`,`SVR: ${f(r.svr)} dynes·sec/cm⁵`,`PAPi: ${f(r.papi,1)}`,
-`Fick CO: ${f(r.co,2)} L/min`,`Fick CI: ${f(r.ci,2)} L/min/m²`,`Thermodilution CO: ${f(v.tco,2)} L/min`,`Thermodilution CI: ${f(r.tci,2)} L/min/m²`,'','Interpretation:',...(interp(r).length?interp(r).map(x=>'- '+x):['—'])].join('\n')}
+`Fick CO: ${f(r.co,2)} L/min`,`Fick CI: ${f(r.ci,2)} L/min/m²`,`Thermodilution CO: ${f(v.tco,2)} L/min`,`Thermodilution CI: ${f(r.tci,2)} L/min/m²`,'','Impression:',...(interp(r).length?interp(r).map(x=>'- '+x):['—'])].join('\n')}
+// the impression writes itself as the numbers go in, and says what it still needs
+const impNeed=r=>[[r.v.ra,'RA'],[r.mpa,'PA'],[r.v.pw,'PCWP'],[ok(r.ci)?r.ci:r.v.tco,'cardiac output (Fick or thermodilution)']].filter(x=>!ok(x[0])).map(x=>x[1]);
+function impShow(r){const L=interp(r),N=impNeed(r),h=(L.length?'<ul>'+L.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'')+(N.length?'<p class="n">'+(L.length?'Still needed: ':'Writes itself once these are in: ')+N.join(', ')+'.</p>':'');if($('impr').innerHTML!=h)$('impr').innerHTML=h;$('impc').hidden=!L.length;$('impc').textContent='Copy impression'}
+$('impc').onclick=async()=>{const t='Impression:\n'+interp(calc()).map(x=>'- '+x).join('\n');let y=false;try{await navigator.clipboard.writeText(t);y=true}catch{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();try{y=document.execCommand('copy')}catch{}a.remove()}$('impc').textContent=y?'Copied':'Couldn’t copy. Select it above'};
 function interp(r){const v=r.v,o=[],st=(x,lo,hi)=>x>hi?'Elevated':x<lo?'Low':'Normal';
  if(ok(v.ra)&&ok(v.pw)){const R=st(Math.round(v.ra),0,8),L=st(Math.round(v.pw),4,15);
   o.push(R==L?`${R} left- and right-sided cardiac filling pressures`:`${L} left-sided and ${R.toLowerCase()} right-sided cardiac filling pressures`)}
@@ -871,7 +876,7 @@ function go(){const r=last=calc();$('warn').innerHTML=r.w.map(x=>`<li>${x}</li>`
  $('out').innerHTML=[['MAP',$('mapm').value.trim()?'measured':'',f(r.map),'mmHg'],['Mean PA',$('mpam').value.trim()?'measured':'',f(r.mpa),'mmHg'],['TPG','',f(r.tpg),'mmHg'],['PVR','',f(r.pvr,1),'WU'],['SVR','',f(r.svr),'dynes·sec/cm⁵'],['PAPi','',f(r.papi,1),''],['Fick CO','',f(r.co,2),'L/min'],['Fick CI','',f(r.ci,2),'L/min/m²']].map(([a,b,c,u])=>`<div><dt>${a}${b?`<small>${b}</small>`:''}</dt><dd>${c} <small>${u}</small></dd></div>`).join('');
  $('m_sbp').textContent='MAP '+f(r.map);// a worked-out value sits in its own empty box in gray; typing replaces it
 [['mapm',r.map,0],['mpam',r.mpa,0],['tci',r.tci,2]].forEach(([i,x,d])=>{if(!$(i).value.trim())$(i).placeholder=ok(x)?f(x,d):''});
- $('bsa').classList.toggle('au',val('ht')>0&&val('wt')>0);$('m_pasy').textContent='Mean '+f(r.mpa);advanced(r);$('rep').textContent=report(r);draw(r)}
+ $('bsa').classList.toggle('au',val('ht')>0&&val('wt')>0);$('m_pasy').textContent='Mean '+f(r.mpa);advanced(r);$('rep').textContent=report(r);impShow(r);draw(r)}
 $('fm').addEventListener('input',e=>{$('msg').textContent='';if(e.target.id=='ht'||e.target.id=='wt'){const h=val('ht'),w=val('wt');$('bsa').value=h>0&&w>0?Math.sqrt(h*w/3600).toFixed(2):''}else if(e.target.id=='bsa')$('ht').value=$('wt').value='';go()});
 $('fm').addEventListener('submit',e=>e.preventDefault());
 const vis=()=>[...$('fm').querySelectorAll('input')].filter(x=>!x.closest('details:not([open])'));

@@ -103,7 +103,7 @@ How to report (`howto.js`, page `rdef`, third tab of Reporting; Andrew asked, 20
 
 What valve area and shunt calculators work out (`explain.js`, on `valve` and `shunt`; Andrew asked, 2027-01-01): a drawing, the steps with his own numbers once complete (a marked example until then), then pitfalls. Its math must match `valve()` and `shunt()`. The tracings are made so the drawn mean gradient and open time match the example (`EXPLAIN()` gives them).
 
-Keyboard in Reporting (`keydown` near `segL`, `tabs`, `tabAfter`, `before`; Andrew asked, 2027-01-01): Tab and ` (or Shift+Tab) go forward and back through every field and button group; Enter chooses and goes on by the same path as the Next button (`after`), skipping teal fields, and never undoes a choice; Space chooses and stays; arrows move in lists, groups and the diagram; typing jumps in a list. Every Next has a ‹ beside it for touch. Delete removes a card on the second press.
+Keyboard in Reporting (`keydown` near `segL`, `tabs`, `tabAfter`, `before`; Andrew asked, 2027-01-01): Tab and ` (or Shift+Tab) go forward and back through every field and button group; Enter chooses and goes on by the same path as the Next button (`after`), skipping teal fields, and never undoes a choice; Space chooses and stays; arrows move in lists, groups and the diagram; typing jumps in a list. Every Next has a ‹ beside it for touch. Delete removes a card on the second press. The list of keys stays at the very bottom of the page (Andrew asked, 2027-01-01).
 
 Report sections open and close (`S`, `op`, `openS`, `sumS`; Andrew asked, 2027-01-01): one open at a time, except the diagram. A closed one shows its choices and how many blanks are left. Next, a tapped *** and "Still needed" open what they lead to.
 

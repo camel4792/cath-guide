@@ -119,7 +119,7 @@ Peripheral findings (`rpe`; in `report.js` from `VV` to `impV`; Andrew asked, 20
 
 Card subtitles on the main screen say what you can do or find there, in plain words, never a list of odd parts or counts (Andrew asked, 2027-01-01).
 
-Coronary diagram in the report (`CMV`, `mapSvg`, `csel`; Andrew asked, 2027-01-01): another way to fill in the same findings as the list (`st.md` 'm' or 'l'), so nothing is stored twice. Tap picks the nearest segment (`near`); a finding is only made when something is chosen. The svg must stay in place when it's redrawn, or a tap right after typing is lost.
+Coronary diagram in the report (`CMV`, `mapSvg`, `csel`; Andrew asked, 2027-01-01): another way to fill in the same findings as the list (`st.md` 'm' or 'l'), so nothing is stored twice. Tap picks the nearest segment (`near`); a finding is only made when something is chosen. Two percent buttons make a range, "60 to 70% stenosis" (`RNG`, `pcTap`; Andrew asked, 2027-01-01), here and for the legs; its lower number decides whether it counts as significant. The svg must stay in place when it's redrawn, or a tap right after typing is lost.
 
 Medtronic 5392 (`epg.js`; Andrew's lab uses it, he asked 2027-01-01): a second box on the same page, shown first, with a choice at the top (remembered per device). It moves the sections both boxes share and hides the other box's. Dual-chamber model timed from the ventricle; the mode follows from outputs, sensitivities and tracking, never set directly. Steps, limits and start-up values come from the technical manual; the drawing is ours, not a copy of the product. Guide words (`GD`) must match what the model does.
 

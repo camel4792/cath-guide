@@ -99,6 +99,8 @@ Key trials (`trials.js`, page `trl`; Andrew asked, 2026-12-30, with Wiki Journal
 
 Procedure section on the RHC calculator (`PRA`, `PRX`, `S.pr`; Andrew asked, 2027-01-01): taps for access, sheath, catheter, biopsy, LVAD ramp and other tests write the top of the report. With nothing chosen, the report is exactly the numbers and impression as before. It's saved with the study. `impAll` adds the extra tests to the impression; `interp` stays the resting reading, because the report builder uses it too.
 
+How to report (`howto.js`, page `rdef`, third tab of Reporting; Andrew asked, 2027-01-01): what lesion types, descriptors, restenosis patterns, and IVUS and OCT findings mean, each with an example sentence. Info buttons come from `IB` in `report.js`; "Back to the report" returns to the same spot. Targets and grades kept on other pages are linked, not repeated.
+
 Coronary diagram in the report (`CMV`, `mapSvg`, `csel`; Andrew asked, 2027-01-01): another way to fill in the same findings as the list (`st.md` 'm' or 'l'), so nothing is stored twice. Tap picks the nearest segment (`near`); a finding is only made when something is chosen. The svg must stay in place when it's redrawn, or a tap right after typing is lost.
 
 Pacing box (`tvpbox.js`, page `pbox`, tab after `pace`; Andrew asked, 2026-12-31): a working generic three-dial box, not a copy of a product. The ECG follows the settings by a small VVI model (threshold `MA`, R wave `MV`), so the guides (`GD`) only move dials and their words must match what the model then does. Facts come from the Medtronic 5348 manual and the sources on the page.

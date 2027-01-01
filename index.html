@@ -420,6 +420,7 @@ header{position:sticky;top:0;z-index:5;padding-top:calc(var(--band) + 4px);paddi
 <script src="leg.js"></script>
 <script src="more.js"></script>
 <script src="report.js"></script>
+<script src="howto.js"></script>
 <script src="consent.js"></script>
 <script src="tvpbox.js"></script>
 <script src="trials.js"></script>
@@ -570,7 +571,7 @@ function draw(r){
  L.forEach(([n,a],i)=>{const on=a.every(ok);let d='';for(let j=0;j<=240;j++){const u=j/240;d+=(j?'L':'M')+(i*q+5+u*(q-10)).toFixed(1)+' '+y(wave(i,u*beats)).toFixed(1)}
  o+=`<path d="${d}" fill="none" stroke="${on?'#fff':'#8db4e0'}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"${on?'':' opacity=".6"'}/><text x="${i*q+5}" y="15">${n}</text><text x="${i*q+5}" y="32">${on?a.map(x=>f(x)).join('/'):''}</text>`});
  s.innerHTML=o}
-const SEC=[["RHC calculator", ["calc", "fick", "ref"]], ["Medications", ["meds", "ctr", "drip"]], ["Reporting", ["rpt", "rco"]], ["Consent", ["cons"]], ["Complications", ["bail"]], ["Wires and catheters", ["wires", "caths"]], ["Stents and imaging", ["stent", "bif", "ivus", "oct", "phys", "ano"]], ["Angiographic views", ["heart", "views", "anom", "grade"]], ["Mechanical support", ["cmp", "imp", "iabp", "ecmo", "rvp"]], ["Temporary pacing", ["pace", "pbox"]], ["Structural", ["tavr", "tsp", "teer", "laao", "pfo"]], ["PE and venous", ["pe", "dvt"]], ["Peripheral", ["leg", "lpad", "ali"]], ["Access and closure", ["acc", "clo"]], ["Valves and shunts", ["valve", "shunt"]], ["Waveforms", ["wav", "wab"]], ["Key trials", ["trl"]], ["Glossary", ["gloss"]], ["Quiz", ["quiz"]]];
+const SEC=[["RHC calculator", ["calc", "fick", "ref"]], ["Medications", ["meds", "ctr", "drip"]], ["Reporting", ["rpt", "rco", "rdef"]], ["Consent", ["cons"]], ["Complications", ["bail"]], ["Wires and catheters", ["wires", "caths"]], ["Stents and imaging", ["stent", "bif", "ivus", "oct", "phys", "ano"]], ["Angiographic views", ["heart", "views", "anom", "grade"]], ["Mechanical support", ["cmp", "imp", "iabp", "ecmo", "rvp"]], ["Temporary pacing", ["pace", "pbox"]], ["Structural", ["tavr", "tsp", "teer", "laao", "pfo"]], ["PE and venous", ["pe", "dvt"]], ["Peripheral", ["leg", "lpad", "ali"]], ["Access and closure", ["acc", "clo"]], ["Valves and shunts", ["valve", "shunt"]], ["Waveforms", ["wav", "wab"]], ["Key trials", ["trl"]], ["Glossary", ["gloss"]], ["Quiz", ["quiz"]]];
 const tabs=['home',...SEC.flatMap(x=>x[1])],pos={};let here='home';
 $('gw').addEventListener('animationend',()=>{$('gw').style.animation='none'});// the yellow JL4 under the name draws in once, when the app opens
 // Pages are addressed as #p-name, so the phone's back swipe works.

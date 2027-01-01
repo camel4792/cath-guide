@@ -47,7 +47,7 @@ i{font-style:normal;color:var(--soft);font-size:14px;width:62px}
 details{border-top:1px solid var(--rule);margin-top:6px}summary{min-height:44px;display:flex;align-items:center;color:var(--hi);font-weight:600;cursor:pointer}
 button{min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 16px Figtree,system-ui,sans-serif;cursor:pointer}
 #copy{background:var(--pick);border-color:var(--pick);color:var(--on)}
-.ch{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 8px}.ch button{padding:0 14px;font-weight:500}.ch button[aria-pressed=true]{background:var(--pick);border-color:var(--pick);color:var(--on);font-weight:600}
+.prx{border-left:3px solid var(--hi);padding-left:14px;margin:10px 0 16px}.eqp .prh,.prh{color:var(--hi)}.prx fieldset{border:1px solid var(--rule);border-radius:10px;padding:8px 12px 10px;margin:10px 0}.prr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px}.prr label{font-size:14px;color:var(--soft)}.prr input{width:100%;min-width:0;display:block;margin-top:2px}#rep{white-space:pre-wrap}.ch{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 8px}.ch button{padding:0 14px;font-weight:500}.ch button[aria-pressed=true]{background:var(--pick);border-color:var(--pick);color:var(--on);font-weight:600}
 h3{font-size:16px;font-weight:600;margin:12px 0 0}.sup i{width:82px}.sup .f:last-child{margin-bottom:6px}
 select{height:44px;font:400 16px Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:0 6px}
 .wide{width:min(210px,48vw);text-align:left;padding:0 10px}
@@ -134,6 +134,7 @@ header{position:sticky;top:0;z-index:5;padding-top:calc(var(--band) + 4px);paddi
 <main class="band"><div class="in cols"><form id="fm" autocomplete="off"></form>
 <div><section><h2>Calculated</h2><ul id="warn" role="status"></ul><dl id="out"></dl></section>
 <section><h2>Impression</h2><div id="impr" role="status"></div><div class="b"><button type="button" id="impc" hidden>Copy impression</button></div></section>
+<section><h2>Procedure</h2><div id="prf"></div></section>
 <section><h2 id="rh">Report</h2><pre id="rep"></pre><div class="b"><button type="button" id="copy">Copy report</button><button type="button" id="save">Save study</button><button type="button" id="ex">Load example</button><button type="button" id="clr">Clear</button></div><p class="n" id="msg" role="status"></p>
 <p class="n">PVR and SVR use the Fick output. Assumed VO₂ can differ substantially from measured VO₂. Initials stay out of the copied report. Verify results before charting.</p></section>
 <section><h2>Saved studies</h2><ul id="list"></ul><p class="n">A study saves by itself once every number is in, and edits update that entry while the initials and most of the numbers stay the same. Press Clear before the next patient. Saved only on this device, in this browser or app. Anyone who can open it here can see them. Clearing website data or removing the app deletes them.</p></section>
@@ -470,6 +471,50 @@ $('fm').addEventListener('click',e=>{const b=e.target.closest('.ch button');if(!
  if(S[k][n])delete S[k][n];else if(n=='None')S[k]={None:1};else{delete S[k].None;S[k][n]={v:'',u:o[n]?o[n][1]:''}}
  sup();go();$('msg').textContent='';const id=k+'_'+n;if(S[k][n]&&$(id))$(id).focus();else document.querySelector(`.ch [data-k="${k}"][data-n="${n}"]`).focus()});
 $('fm').addEventListener('input',e=>{const{k,n}=e.target.dataset;if(!k)return;S[k][n][e.target.tagName=='SELECT'?'u':'v']=e.target.value});
+// ---- Procedure: a few taps that write the top of the report (Andrew asked, 2027-01-01). Kept with the study in S.pr. Nothing is chosen in advance, and anything left blank is left out of the sentence, never guessed
+const PRA=[['acc','Access site',['Right internal jugular vein','Left internal jugular vein','Right femoral vein','Left femoral vein','Right antecubital vein','Left antecubital vein','Existing sheath']],['how','Access with',['Ultrasound','Micropuncture','Lidocaine'],1],['sh','Sheath',['5Fr','6Fr','7Fr','8Fr','8.5Fr','9Fr']],['ca','PA catheter',['5Fr','6Fr','7Fr','7.5Fr','8Fr']],['add','Also done',['Biopsy','LVAD ramp study','Vasoreactivity','Fluid challenge','Exercise','Shunt run'],1],['end','At the end',['Manual pressure','Sheath left in','PA catheter left in'],1],['cx','Complications',['None','Arrhythmia','Hematoma','Arterial puncture','Pneumothorax','Tamponade','Other'],1]];
+const PRX={Biopsy:[['bxs','Biopsy sheath',['6Fr','7Fr','8Fr','9Fr']],['bxn','Samples','#'],['bxe','Echo afterward',['no pericardial effusion','a small pericardial effusion','not done']]],
+'LVAD ramp study':[['lv','Device',['HeartMate 3','HeartMate II','HeartWare HVAD']],['lvf','Final speed, rpm','#']],
+Vasoreactivity:[['va','Agent',['inhaled nitric oxide','inhaled epoprostenol','IV epoprostenol','IV adenosine']],['vd','Dose',''],['vm','Mean PA after, mmHg','#'],['vw','PCWP after, mmHg','#'],['vc','Cardiac output after, L/min','#']],
+'Fluid challenge':[['fv','Volume, mL','#'],['fw','PCWP after, mmHg','#'],['fr','RA after, mmHg','#']],Exercise:[['ew','Peak workload, watts','#'],['em','Mean PA at peak, mmHg','#'],['ep','PCWP at peak, mmHg','#'],['ec','Cardiac output at peak, L/min','#']],
+'Shunt run':[['sq','Qp/Qs','#'],['ss','Step-up',['none','atrial level','ventricular level','great vessel level']]],'PA catheter left in':[['ld','Depth at the skin, cm','#']],Other:[['ox','Complication, in your words','']]};
+const RMP=[['s','Speed, rpm'],['ra','RA'],['pm','Mean PA'],['pw','PCWP'],['co','Output'],['ma','MAP']],AVO=['opens every beat','opens intermittently','stays closed'];
+const pv=k=>String((S.pr||{})[k]??'').trim(),pl=k=>(S.pr||{})[k]||[],has=(k,x)=>pl(k).includes(x);
+function prForm(){S.pr??={};const ch=(k,l,o,m)=>`<h3>${l}</h3><div class="ch" role="group" aria-label="${l}">${o.map(x=>`<button type="button" data-pk="${k}" data-pval="${x}"${m?' data-pm="1"':''} aria-pressed="${m?has(k,x):pv(k)==x}">${x}</button>`).join('')}</div>`,box=(k,l,t)=>`<div class="f"><label for="pr_${k}">${l}</label><span><input id="pr_${k}" data-pi="${k}" ${t=='#'?'inputmode="decimal"':'class="wide"'} value="${esc(pv(k))}" autocomplete="off"></span></div>`,
+ more=x=>PRX[x]?`<div class="prx">${x=='Other'||x=='PA catheter left in'?'':`<h3 class="prh">${x}</h3>`}${PRX[x].map(([k,l,t])=>Array.isArray(t)?ch(k,l,t):box(k,l,t)).join('')}${x=='LVAD ramp study'?pl('rows').map((w,i)=>`<fieldset><legend>Speed ${i+1}</legend><div class="prr">${RMP.map(([k,l])=>`<label>${l}<input inputmode="decimal" data-pr="${i}" data-pc="${k}" value="${esc(w[k]||'')}" autocomplete="off"></label>`).join('')}</div><div class="ch" role="group" aria-label="Aortic valve at speed ${i+1}">${AVO.map(a=>`<button type="button" data-pav="${i}" data-pval="${a}" aria-pressed="${w.av==a}">AV ${a}</button>`).join('')}</div></fieldset>`).join('')+`<div class="b"><button type="button" id="pradd">Add a speed</button>${pl('rows').length?'<button type="button" id="prdel">Remove the last one</button>':''}</div>`:''}</div>`:'';
+ $('prf').innerHTML='<p>Tap what applies. It writes the top of the report.</p>'+PRA.map(([k,l,o,m])=>ch(k,l,o,m)+(m?pl(k).map(more).join(''):'')).join('')}
+const prOn=()=>Object.keys(S.pr||{}).some(k=>Array.isArray(S.pr[k])?S.pr[k].length:pv(k));
+const num2=x=>/^\d*\.?\d+$/.test(x),and=a=>a.length<3?a.join(' and '):a.slice(0,-1).join(', ')+' and '+a[a.length-1],low=s=>s.charAt(0).toLowerCase()+s.slice(1),up1=s=>s.charAt(0).toUpperCase()+s.slice(1),anx=s=>/^8/.test(s)?'An '+s:'A '+s;
+function prText(){if(!prOn())return[];const o=['Procedures performed:','- Right heart catheterization'],T={Biopsy:'Right ventricular endomyocardial biopsy','LVAD ramp study':'LVAD ramp study',Vasoreactivity:'Pulmonary vasoreactivity testing','Fluid challenge':'Fluid challenge',Exercise:'Exercise hemodynamics','Shunt run':'Oximetry run'};
+ for(const x of PRA[4][2])if(has('add',x))o.push('- '+T[x]);if(has('how','Ultrasound')&&pv('acc')!='Existing sheath')o.push('- Ultrasound-guided vascular access');
+ const a=pv('acc'),L=[],ex=a=='Existing sheath';
+ if(ex)L.push(`The existing ${pv('sh')?pv('sh')+' ':''}venous sheath was used.`);else if(a||pv('sh')||pl('how').length){if(has('how','Lidocaine'))L.push('The site was infiltrated with 1% lidocaine.');
+  L.push(`${a?'The '+low(a):'The vein'} was accessed${has('how','Ultrasound')?' under real-time ultrasound guidance':''}${has('how','Micropuncture')?' with a micropuncture needle':''} using the modified Seldinger technique${pv('sh')?`, and ${low(anx(pv('sh')))} sheath was placed`:''}.`)}
+ L.push(`${pv('ca')?anx(pv('ca')):'A'} balloon-tipped pulmonary artery catheter was advanced through the right-sided chambers to the wedge position. Pressures and oxygen saturations were recorded.`);
+ if(ok(calc().v.tco))L.push('Cardiac output was also measured by thermodilution.');
+ if(has('add','Biopsy')){const n=pv('bxn'),e=pv('bxe');L.push(`${pv('bxs')?anx(pv('bxs')):'A'} biopsy sheath was positioned against the right ventricular septum, and ${n?(n=='1'?'1 sample was':n+' samples were'):'samples were'} taken with a bioptome and sent to pathology.`);if(e&&e!='not done')L.push(`Echocardiography afterward showed ${e}.`)}
+ const n=pl('end');if(has('end','Manual pressure'))L.push('The sheath was removed, and hemostasis was achieved with manual pressure.');if(has('end','Sheath left in'))L.push('The sheath was left in place.');if(has('end','PA catheter left in'))L.push(`The pulmonary artery catheter was left in place${pv('ld')?` at ${pv('ld')} cm`:''}.`);
+ o.push('','Procedure details:',L.join(' '));const c=pl('cx');if(c.length)o.push('','Complications: '+(c.includes('None')?'None.':up1(and(c.map(x=>x=='Other'?pv('ox')||'other':low(x))))+'.'));return o}
+// results of anything done on top of the resting numbers, one block each
+function prTests(){const o=[],r=calc(),g=(l,k,u)=>pv(k)?`${l} ${pv(k)}${u}`:'',blk=(h,a)=>{a=a.filter(Boolean);if(a.length)o.push('',h+':',...a)};
+ if(has('add','LVAD ramp study'))blk('LVAD ramp study'+(pv('lv')?' ('+pv('lv')+')':''),[...pl('rows').map(w=>{const a=[w.ra&&`RA ${w.ra}`,w.pm&&`PA mean ${w.pm}`,w.pw&&`PCWP ${w.pw}`].filter(Boolean),b=[a.length?a.join(', ')+' mmHg':'',w.co&&`CO ${w.co} L/min`,w.ma&&`MAP ${w.ma} mmHg`,w.av&&'aortic valve '+w.av].filter(Boolean);return w.s||b.length?`${w.s?w.s+' rpm':'Speed —'}: ${b.join(', ')||'—'}`:''}),pv('lvf')&&`Final speed: ${pv('lvf')} rpm`]);
+ if(has('add','Vasoreactivity'))blk('Vasoreactivity'+(pv('va')?` with ${pv('va')}${pv('vd')?', '+pv('vd'):''}`:''),[pv('vm')&&`PA mean: ${f(r.mpa)} to ${pv('vm')} mmHg`,pv('vw')&&`PCWP: ${f(r.v.pw)} to ${pv('vw')} mmHg`,pv('vc')&&`CO: ${f(r.co,2)} to ${pv('vc')} L/min`]);
+ if(has('add','Fluid challenge'))blk('Fluid challenge'+(pv('fv')?`, ${pv('fv')} mL`:''),[pv('fw')&&`PCWP: ${f(r.v.pw)} to ${pv('fw')} mmHg`,pv('fr')&&`RA: ${f(r.v.ra)} to ${pv('fr')} mmHg`]);
+ if(has('add','Exercise'))blk('Exercise'+(pv('ew')?`, peak ${pv('ew')} watts`:''),[pv('em')&&`PA mean: ${f(r.mpa)} to ${pv('em')} mmHg`,pv('ep')&&`PCWP: ${f(r.v.pw)} to ${pv('ep')} mmHg`,pv('ec')&&`CO: ${f(r.co,2)} to ${pv('ec')} L/min`]);
+ if(has('add','Shunt run'))blk('Oximetry run',[g('Qp/Qs:','sq',''),pv('ss')&&(pv('ss')=='none'?'No significant step-up':'Step-up at the '+pv('ss'))]);return o}
+// the calculator's reading plus what the extra tests showed. A positive vasoreactivity test: mean PA falls at least 10 to 40 mmHg or less, with output not lower
+function impAll(r){const o=interp(r);if(!prOn())return o;const n=k=>num2(pv(k))?+pv(k):NaN;
+ if(has('add','Vasoreactivity')){const m=n('vm'),c=n('vc'),b=r.mpa;if(ok(m)&&ok(b)){const fall=b-m>=10&&m<=40;if(!fall)o.push(`Negative vasoreactivity test (mean PA ${f(b)} to ${m} mmHg)`);else if(ok(c)&&ok(r.co))o.push(`${c>=+f(r.co,2)?'Positive':'Negative'} vasoreactivity test (mean PA ${f(b)} to ${m} mmHg, CO ${f(r.co,2)} to ${c} L/min)`);else o.push(`Mean PA fell from ${f(b)} to ${m} mmHg with vasodilator. Output is needed to call the test positive`)}}
+ if(has('add','Fluid challenge')){const w=n('fw');if(ok(w)&&ok(r.v.pw)&&r.v.pw<=15)o.push(w>18?`Wedge rose to ${w} mmHg with fluid, which suggests occult left heart disease`:`No abnormal rise in wedge with fluid (${w} mmHg)`)}
+ if(has('add','LVAD ramp study')&&pv('lvf'))o.push(`LVAD speed set at ${pv('lvf')} rpm after the ramp study`);
+ if(has('add','Shunt run')&&num2(pv('sq')))o.push(`Qp/Qs ${pv('sq')}${pv('ss')&&pv('ss')!='none'?', with a step-up at the '+pv('ss'):''}`);
+ if(has('add','Biopsy'))o.push('Right ventricular biopsy taken, pathology pending');return o}
+$('prf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,P=S.pr;let key='';
+ if(b.id=='pradd'){(P.rows??=[]).push({})}else if(b.id=='prdel'){P.rows.pop()}else if(d.pav){const w=P.rows[d.pav];w.av=w.av==d.pval?'':d.pval;key=`[data-pav="${d.pav}"][data-pval="${d.pval}"]`}
+ else if(d.pm){const a=P[d.pk]??=[],i=a.indexOf(d.pval);if(i>=0)a.splice(i,1);else{if(d.pk=='cx'){if(d.pval=='None')a.length=0;else if(a.includes('None'))a.splice(a.indexOf('None'),1)}a.push(d.pval);if(d.pval=='LVAD ramp study'&&!(P.rows||[]).length)P.rows=[{}]}if(!a.length)delete P[d.pk];key=`[data-pk="${d.pk}"][data-pval="${d.pval}"]`}
+ else{if(P[d.pk]==d.pval)delete P[d.pk];else P[d.pk]=d.pval;key=`[data-pk="${d.pk}"][data-pval="${d.pval}"]`}
+ const y=b.getBoundingClientRect().top;prForm();const n=key?$('prf').querySelector(key):b.id=='pradd'?$('prf').querySelector(`[data-pr="${P.rows.length-1}"]`):$('pradd');if(n){n.focus({preventScroll:true});if(key)scrollBy(0,n.getBoundingClientRect().top-y)}$('msg').textContent='';go();later()});
+$('prf').addEventListener('input',e=>{const d=e.target.dataset;if(d.pi){if(e.target.value.trim())S.pr[d.pi]=e.target.value;else delete S.pr[d.pi]}else if(d.pr)S.pr.rows[d.pr][d.pc]=e.target.value.trim();else return;$('msg').textContent='';go();later()});
 const val=i=>{const s=base($(i)).trim();return /^-?(\d+\.?\d*|\.\d+)$/.test(s)?+s:NaN};
 const ok=Number.isFinite,f=(x,d=0)=>ok(x)?(+x.toFixed(d)+0).toFixed(d):'—';
 function calc(){
@@ -490,15 +535,15 @@ function calc(){
 window.RHCNOW=()=>calc();
 // for the report builder: whose numbers these are, the support, and the same reading the calculator gives
 window.RHCMORE={who:()=>$('init').value.trim(),sup:()=>SUP.map(([k,t,o])=>sline(k,o)).filter(x=>x!='—'&&x!='None').join(', '),read:r=>interp(r)};
-function report(r){const v=r.v,p=(s,d)=>`${f(s)}/${f(d)}`;return[
+function report(r){const v=r.v,p=(s,d)=>`${f(s)}/${f(d)}`,P=prText();return[...(P.length?[...P,'','Hemodynamics:']:[]),
 ...SUP.map(([k,t,o])=>`${t}: ${sline(k,o)}`),`HR: ${f(v.hr)} bpm`,!ok(v.sbp)&&!ok(v.dbp)&&ok(v.mapm)?`BP: MAP ${f(r.map)} mmHg`:`BP: ${p(v.sbp,v.dbp)} mmHg (MAP ${f(r.map)})`,`BSA: ${f(v.bsa,2)} m²`,`Hgb: ${f(v.hgb,1)} g/dL`,`SaO2: ${f(v.sao,1)}%`,`PA sat: ${f(v.pas,1)}%`,
 `RA: ${f(v.ra)} mmHg`,`RV: ${p(v.rvs,v.rvd)} mmHg`,`PA: ${p(v.pasy,v.pad)} mmHg (mean ${f(r.mpa)})`,`PCWP: ${f(v.pw)} mmHg`,
 `TPG: ${f(r.tpg)} mmHg`,`PVR: ${f(r.pvr,1)} WU`,`SVR: ${f(r.svr)} dynes·sec/cm⁵`,`PAPi: ${f(r.papi,1)}`,
-`Fick CO: ${f(r.co,2)} L/min`,`Fick CI: ${f(r.ci,2)} L/min/m²`,`Thermodilution CO: ${f(v.tco,2)} L/min`,`Thermodilution CI: ${f(r.tci,2)} L/min/m²`,'','Impression:',...(interp(r).length?interp(r).map(x=>'- '+x):['—'])].join('\n')}
+`Fick CO: ${f(r.co,2)} L/min`,`Fick CI: ${f(r.ci,2)} L/min/m²`,`Thermodilution CO: ${f(v.tco,2)} L/min`,`Thermodilution CI: ${f(r.tci,2)} L/min/m²`,...prTests(),'','Impression:',...(impAll(r).length?impAll(r).map(x=>'- '+x):['—'])].join('\n')}
 // the impression writes itself as the numbers go in, and says what it still needs
 const impNeed=r=>[[r.v.ra,'RA'],[r.mpa,'PA'],[r.v.pw,'PCWP'],[ok(r.ci)?r.ci:r.v.tco,'cardiac output (Fick or thermodilution)']].filter(x=>!ok(x[0])).map(x=>x[1]);
-function impShow(r){const L=interp(r),N=impNeed(r),h=(L.length?'<ul>'+L.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'')+(N.length?'<p class="n">'+(L.length?'Still needed: ':'Writes itself once these are in: ')+N.join(', ')+'.</p>':'');if($('impr').innerHTML!=h)$('impr').innerHTML=h;$('impc').hidden=!L.length;$('impc').textContent='Copy impression'}
-$('impc').onclick=async()=>{const t='Impression:\n'+interp(calc()).map(x=>'- '+x).join('\n');let y=false;try{await navigator.clipboard.writeText(t);y=true}catch{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();try{y=document.execCommand('copy')}catch{}a.remove()}$('impc').textContent=y?'Copied':'Couldn’t copy. Select it above'};
+function impShow(r){const L=impAll(r),N=impNeed(r),h=(L.length?'<ul>'+L.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'')+(N.length?'<p class="n">'+(L.length?'Still needed: ':'Writes itself once these are in: ')+N.join(', ')+'.</p>':'');if($('impr').innerHTML!=h)$('impr').innerHTML=h;$('impc').hidden=!L.length;$('impc').textContent='Copy impression'}
+$('impc').onclick=async()=>{const t='Impression:\n'+impAll(calc()).map(x=>'- '+x).join('\n');let y=false;try{await navigator.clipboard.writeText(t);y=true}catch{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();try{y=document.execCommand('copy')}catch{}a.remove()}$('impc').textContent=y?'Copied':'Couldn’t copy. Select it above'};
 function interp(r){const v=r.v,o=[],st=(x,lo,hi)=>x>hi?'Elevated':x<lo?'Low':'Normal';
  if(ok(v.ra)&&ok(v.pw)){const R=st(Math.round(v.ra),0,8),L=st(Math.round(v.pw),4,15);
   o.push(R==L?`${R} left- and right-sided cardiac filling pressures`:`${L} left-sided and ${R.toLowerCase()} right-sided cardiac filling pressures`)}
@@ -891,7 +936,7 @@ $('fm').addEventListener('input',e=>{const t=e.target;
  if(t.value=='.'&&from&&next(from)==t&&!from.value.includes('.')){t.value='';from.value+='.';const p=from;from=null;p.focus();p.setSelectionRange(9,9);go();return}
  from=null;const n=next(t);
  if(/^insert/.test(e.inputType||'')&&done[t.id]?.test(t.value)&&n&&!n.value){from=t;n.focus()}});
-const fill=(o,sp)=>{flush();cur=null;sample=false;S=sp?JSON.parse(JSON.stringify(sp)):{ino:{},mcs:{}};$('init').value=(o._i||'').toUpperCase();sup();all.forEach(e=>put(e,o[e.id]??def[e.id]??''));whint();hhint();go()};
+const fill=(o,sp)=>{flush();cur=null;sample=false;S=sp?JSON.parse(JSON.stringify(sp)):{ino:{},mcs:{}};S.pr??={};$('init').value=(o._i||'').toUpperCase();sup();prForm();all.forEach(e=>put(e,o[e.id]??def[e.id]??''));whint();hhint();go()};
 $('ex').onclick=()=>{fill({hr:78,sbp:118,dbp:70,bsa:'2.00',hgb:12,sao:96,pas:62,ra:10,rvs:48,rvd:9,pasy:48,pad:22,pw:18},{ino:{Milrinone:{v:'0.25',u:'mcg/kg/min'}},mcs:{None:1}});sample=true;$('msg').textContent='Example numbers loaded, not a real patient, so they won’t save automatically. Press Clear before entering your own.'};
 $('clr').onclick=()=>{fill({});$('msg').textContent='';$('fm').scrollIntoView({block:'start'})};
 // saved studies live in this browser only
@@ -900,7 +945,7 @@ const load=()=>{try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');return A
 const store=a=>{try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch{return false}};
 const snap=()=>({_i:$('init').value.trim().toUpperCase(),_s:JSON.parse(JSON.stringify(S)),...Object.fromEntries(all.map(e=>[e.id,base(e).trim()]))});
 const same=d=>JSON.stringify(d)==JSON.stringify(snap());
-const empty=()=>{const d=snap();return!d._i&&!Object.keys(S.ino).length&&!Object.keys(S.mcs).length&&all.every(e=>d[e.id]==(def[e.id]??''))};
+const empty=()=>{const d=snap();return!d._i&&!Object.keys(S.ino).length&&!Object.keys(S.mcs).length&&!Object.keys(S.pr||{}).length&&all.every(e=>d[e.id]==(def[e.id]??''))};
 let ask='';
 const when=t=>new Date(t).toLocaleString([],{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'});
 function list(){const a=load();$('list').innerHTML=a.map(x=>{const d=x.d,n=k=>esc(d[k]||'—');return`<li><div><b>${esc(d._i||'No initials')}</b><small>${esc(when(x.t))}</small>${x.e-x.t>KEEP?`<small>Edited ${esc(when(x.e))}</small>`:''}<small>RA ${n('ra')}, PA ${n('pasy')}/${n('pad')}, PCWP ${n('pw')}</small></div><button type="button" data-o="${x.t}">${ask=='o'+x.t?'Replace unsaved?':'Open'}</button><button type="button" data-d="${x.t}">${ask=='d'+x.t?'Delete for good?':'Delete'}</button></li>`}).join('')||'<li class="n">None yet.</li>'}
@@ -931,7 +976,7 @@ $('list').onclick=e=>{const{o,d}=e.target.dataset;if(!o&&!d)return;const a=load(
  ask='';fill(x.d,x.d._s);cur=x.t;list();$('msg').textContent=`Opened ${x.d._i||'the study'}, saved ${when(x.t)}.`;$('rh').scrollIntoView({block:'start'})};
 addEventListener('storage',list);
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('rep').textContent);$('msg').textContent=$('rep').textContent.includes('—')?'Copied. Some values are still blank.':'Copied.'}catch{const s=getSelection();s.selectAllChildren($('rep'));$('msg').textContent='Couldn’t copy automatically. The report is selected, so copy it from there.'}};
-const ro=new ResizeObserver(()=>last&&draw(last));ro.observe($('tr'));sup();go();list();route();
+const ro=new ResizeObserver(()=>last&&draw(last));ro.observe($('tr'));sup();prForm();go();list();route();
 const st=window.claude?.hot;st?.snapshot?.(()=>({...Object.fromEntries(all.map(e=>[e.id,base(e)])),_s:S,_i:$('init').value}));
 const boot=d=>{if(d&&Object.keys(d).length)fill(d,d._s)};st?.ready?st.ready(boot):boot(st?.data);
 // ---- coronary drawings: a small 3D model (x patient left, y back, z head) projected at each angle
